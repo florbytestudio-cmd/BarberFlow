@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarberFlow — Sistema Omnicanal para Barberías Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════
+   LANDING PAGE STYLES
+════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --lp-bg:#0e0d0b;--lp-s1:#1a1918;--lp-s2:#222120;--lp-s3:#2a2826;--lp-s4:#363330;
+  --lp-gold:#c5a059;--lp-goldd:#9a7a38;--lp-goldl:#d4b574;
+  --lp-goldborder:rgba(197,160,89,.22);--lp-goldfaint:rgba(197,160,89,.08);
+  --lp-cream:#f0ece4;--lp-cream2:#d8cdb8;--lp-creams:#b0a898;--lp-creamsm:#6a6460;
+  --lp-green:#52b87a;--lp-greenborder:rgba(82,184,122,.25);--lp-greenfaint:rgba(82,184,122,.08);
+  --lp-red:#d95555;--lp-orange:#e8873a;--lp-blue:#4a9edd;
+  --lp-ff:'DM Sans',sans-serif;--lp-fft:'Playfair Display',serif;
+}
+
+/* ── PAGE STRUCTURE ── */
+#lp-page{display:block;}
+#app-page{display:none;}
+html,body{height:100%;font-family:var(--lp-ff);}
+body{background:var(--lp-bg);color:var(--lp-cream);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--lp-s4);border-radius:2px;}
+
+/* ── ANIMATIONS ── */
+@keyframes lp-fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lp-blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes lp-spin{to{transform:rotate(360deg)}}
+@keyframes lp-shimmer{0%{left:-100%}100%{left:200%}}
+.lp-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.lp-reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── NAV ── */
+#lp-nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(14,13,11,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(197,160,89,.06);transition:border-color .3s;}
+#lp-nav.scrolled{border-bottom-color:rgba(197,160,89,.14);}
+.lp-nav-logo{font-family:var(--lp-fft);font-size:20px;color:var(--lp-gold);letter-spacing:-.5px;text-decoration:none;cursor:pointer;}
+.lp-nav-logo span{color:var(--lp-cream);font-weight:400;}
+.lp-nav-links{display:flex;gap:28px;}
+.lp-nav-links a{color:var(--lp-creamsm);font-size:13px;font-weight:500;text-decoration:none;transition:color .2s;}
+.lp-nav-links a:hover{color:var(--lp-cream);}
+.lp-btn-primary{background:var(--lp-goldd);color:#111;border:none;padding:9px 22px;border-radius:7px;
+  font-family:var(--lp-ff);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lp-btn-primary:hover{background:var(--lp-gold);transform:translateY(-1px);}
+.lp-btn-outline{background:transparent;color:var(--lp-cream);border:1px solid rgba(255,255,255,.18);
+  padding:9px 22px;border-radius:7px;font-family:var(--lp-ff);font-size:13px;cursor:pointer;transition:all .2s;}
+.lp-btn-outline:hover{border-color:var(--lp-goldborder);color:var(--lp-gold);}
+
+/* ── HERO ── */
+#lp-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:120px 48px 80px;position:relative;overflow:hidden;text-align:center;}
+.lp-hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(197,160,89,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(197,160,89,.03) 1px,transparent 1px);
+  background-size:64px 64px;pointer-events:none;}
+.lp-hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:600px;
+  background:radial-gradient(ellipse,rgba(197,160,89,.13) 0%,transparent 65%);pointer-events:none;}
+.lp-badge{display:inline-flex;align-items:center;gap:7px;background:var(--lp-goldfaint);
+  border:1px solid var(--lp-goldborder);border-radius:24px;padding:5px 14px;
+  font-size:10px;font-weight:700;color:var(--lp-gold);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:28px;animation:lp-fadeUp .8s .1s both;}
+.lp-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--lp-green);animation:lp-blink 2s infinite;}
+.lp-hero-title{font-family:var(--lp-fft);font-size:clamp(40px,6vw,78px);color:var(--lp-cream);
+  letter-spacing:-3px;line-height:1.02;margin-bottom:22px;animation:lp-fadeUp .9s .2s both;}
+.lp-hero-title em{font-style:italic;color:var(--lp-gold);}
+.lp-hero-title .dim{color:var(--lp-cream2);}
+.lp-hero-sub{font-size:clamp(15px,1.8vw,18px);color:var(--lp-creams);max-width:560px;
+  line-height:1.75;margin-bottom:40px;font-weight:300;animation:lp-fadeUp .9s .35s both;}
+.lp-hero-sub strong{color:var(--lp-cream);font-weight:500;}
+.lp-hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:lp-fadeUp .9s .5s both;margin-bottom:60px;}
+.lp-hero-btn-main{background:var(--lp-goldd);color:#111;border:none;padding:15px 36px;border-radius:9px;
+  font-family:var(--lp-ff);font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;}
+.lp-hero-btn-main:hover{background:var(--lp-gold);transform:translateY(-2px);box-shadow:0 12px 32px rgba(197,160,89,.35);}
+.lp-hero-stats{display:flex;gap:44px;animation:lp-fadeUp .9s .65s both;flex-wrap:wrap;justify-content:center;}
+.lp-hs{text-align:center;}
+.lp-hs-v{font-family:var(--lp-fft);font-size:clamp(26px,3.5vw,38px);color:var(--lp-gold);display:block;line-height:1;}
+.lp-hs-l{font-size:10px;color:var(--lp-creamsm);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.lp-hs-div{width:1px;background:var(--lp-s4);}
+
+/* ── LOGOS STRIP ── */
+.lp-logos{padding:24px 48px;border-top:1px solid var(--lp-s2);border-bottom:1px solid var(--lp-s2);text-align:center;}
+.lp-logos-lbl{font-size:10px;color:var(--lp-creamsm);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:14px;}
+.lp-logos-row{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;}
+.lp-logo-item{font-family:var(--lp-fft);font-size:13px;color:var(--lp-s4);}
+
+/* ── SECTIONS ── */
+.lp-section{padding:100px 48px;}
+.lp-sec-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--lp-gold);margin-bottom:12px;}
+.lp-sec-title{font-family:var(--lp-fft);font-size:clamp(28px,4vw,50px);color:var(--lp-cream);
+  letter-spacing:-1.5px;line-height:1.08;margin-bottom:16px;}
+.lp-sec-title em{font-style:italic;color:var(--lp-goldl);}
+.lp-sec-sub{font-size:16px;color:var(--lp-creamsm);line-height:1.75;font-weight:300;}
+.lp-sec-sub strong{color:var(--lp-cream);font-weight:500;}
+
+/* ── PROBLEMA ── */
+#lp-problema{background:var(--lp-s1);}
+.lp-prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:860px;margin:48px auto 0;
+  border-radius:14px;overflow:hidden;border:1px solid var(--lp-s3);}
+.lp-pc{background:var(--lp-s2);padding:28px 24px;}
+.lp-pc:nth-child(2){border-left:1px solid var(--lp-s3);}
+.lp-pc:nth-child(3){border-top:1px solid var(--lp-s3);}
+.lp-pc:nth-child(4){border-top:1px solid var(--lp-s3);border-left:1px solid var(--lp-s3);}
+.lp-pc-ico{font-size:26px;margin-bottom:10px;}
+.lp-pc-title{font-size:14px;font-weight:600;color:var(--lp-cream);margin-bottom:6px;}
+.lp-pc-desc{font-size:12px;color:var(--lp-creamsm);line-height:1.65;}
+.lp-pc-cost{font-size:11px;color:var(--lp-red);font-weight:700;margin-top:10px;}
+
+/* ── FEATURES ── */
+#lp-features{background:var(--lp-bg);}
+.lp-feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--lp-s3);
+  border:1px solid var(--lp-s3);border-radius:16px;overflow:hidden;margin-top:48px;}
+.lp-fc{background:var(--lp-bg);padding:30px 26px;transition:background .2s;}
+.lp-fc:hover{background:var(--lp-s1);}
+.lp-fc.featured{background:var(--lp-goldfaint);}
+.lp-fc-ico{width:40px;height:40px;border-radius:10px;background:var(--lp-s2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:18px;}
+.lp-fc.featured .lp-fc-ico{background:rgba(197,160,89,.14);}
+.lp-fc-title{font-family:var(--lp-fft);font-size:19px;color:var(--lp-cream);margin-bottom:8px;letter-spacing:-.5px;}
+.lp-fc-desc{font-size:13px;color:var(--lp-creamsm);line-height:1.7;}
+.lp-tag{display:inline-block;margin-top:10px;font-size:9px;font-weight:700;padding:3px 9px;border-radius:16px;letter-spacing:.4px;}
+.lp-tag-gold{background:rgba(197,160,89,.1);color:var(--lp-gold);border:1px solid var(--lp-goldborder);}
+.lp-tag-green{background:var(--lp-greenfaint);color:var(--lp-green);border:1px solid var(--lp-greenborder);}
+.lp-tag-blue{background:rgba(74,158,221,.08);color:var(--lp-blue);border:1px solid rgba(74,158,221,.2);}
+.lp-tag-orange{background:rgba(232,135,58,.08);color:var(--lp-orange);border:1px solid rgba(232,135,58,.2);}
+
+/* ── PRECIOS ── */
+#lp-precios{background:var(--lp-s1);}
+.lp-plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:48px auto 0;}
+.lp-plan{background:var(--lp-s2);border:1px solid var(--lp-s3);border-radius:18px;padding:34px 28px;
+  position:relative;transition:all .3s;}
+.lp-plan:hover{transform:translateY(-4px);border-color:var(--lp-goldborder);}
+.lp-plan.pop{background:var(--lp-goldfaint);border:1px solid var(--lp-goldborder);}
+.lp-plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--lp-goldd);color:#111;font-size:10px;font-weight:700;
+  padding:4px 14px;border-radius:20px;letter-spacing:.5px;white-space:nowrap;}
+.lp-plan-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--lp-creamsm);margin-bottom:12px;}
+.lp-plan-price{font-family:var(--lp-fft);font-size:clamp(34px,4vw,48px);color:var(--lp-cream);
+  letter-spacing:-2px;line-height:1;}
+.lp-plan-price sup{font-size:17px;color:var(--lp-gold);font-family:var(--lp-ff);vertical-align:top;margin-top:8px;display:inline-block;}
+.lp-plan-price sub{font-size:13px;color:var(--lp-creamsm);font-family:var(--lp-ff);vertical-align:baseline;}
+.lp-plan-setup{font-size:12px;color:var(--lp-creamsm);margin:5px 0;}
+.lp-plan-setup strong{color:var(--lp-orange);}
+.lp-plan-domain{font-size:11px;margin-bottom:22px;padding:8px 12px;
+  background:var(--lp-goldfaint);border:1px solid var(--lp-goldborder);border-radius:7px;line-height:1.5;}
+.lp-plan-domain strong{color:var(--lp-gold);}
+.lp-plan-feats{display:flex;flex-direction:column;gap:7px;margin-bottom:26px;}
+.lp-pf{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--lp-creamsm);}
+.lp-pf.yes{color:var(--lp-cream);}
+.lp-pf-ico{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:1px;}
+.lp-pf-ico.ok{background:var(--lp-greenfaint);border:1px solid var(--lp-greenborder);color:var(--lp-green);}
+.lp-pf-ico.no{background:var(--lp-s4);color:var(--lp-creamsm);}
+.lp-pf-sep{width:100%;height:1px;background:var(--lp-s3);margin:3px 0;}
+.lp-plan-btn{width:100%;padding:13px;border-radius:9px;font-family:var(--lp-ff);
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lp-plan-btn-gold{background:var(--lp-goldd);color:#111;border:none;}
+.lp-plan-btn-gold:hover{background:var(--lp-gold);}
+.lp-plan-btn-out{background:transparent;color:var(--lp-cream);border:1px solid var(--lp-s4);}
+.lp-plan-btn-out:hover{border-color:var(--lp-goldborder);color:var(--lp-gold);}
+
+/* ── PROMO ── */
+#lp-promo{display:none;background:var(--lp-goldfaint);border:1px solid var(--lp-goldborder);
+  border-radius:16px;padding:26px 30px;max-width:860px;margin:20px auto;text-align:center;}
+#lp-promo.active{display:block;animation:lp-fadeUp .5s ease;}
+.lp-promo-title{font-family:var(--lp-fft);font-size:20px;color:var(--lp-gold);margin-bottom:6px;}
+.lp-promo-desc{font-size:13px;color:var(--lp-creamsm);margin-bottom:18px;}
+.lp-promo-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.lp-promo-inp{background:var(--lp-s2);border:1px solid var(--lp-s3);border-radius:8px;
+  padding:11px 14px;font-family:'DM Mono',monospace;font-size:13px;color:var(--lp-cream);
+  outline:none;letter-spacing:2px;width:180px;transition:border-color .2s;}
+.lp-promo-inp:focus{border-color:var(--lp-goldborder);}
+.lp-promo-inp::placeholder{color:var(--lp-creamsm);letter-spacing:0;}
+.lp-promo-btn{background:var(--lp-goldd);color:#111;border:none;padding:11px 22px;border-radius:8px;
+  font-family:var(--lp-ff);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lp-promo-btn:hover{background:var(--lp-gold);}
+#lp-promo-msg{font-size:12px;margin-top:8px;min-height:18px;}
+
+/* ── TESTIMONIOS ── */
+#lp-testimonios{background:var(--lp-bg);}
+.lp-testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;}
+.lp-tc{background:var(--lp-s1);border:1px solid var(--lp-s3);border-radius:12px;padding:22px;transition:all .2s;}
+.lp-tc:hover{border-color:var(--lp-goldborder);transform:translateY(-3px);}
+.lp-tc-stars{color:var(--lp-gold);font-size:12px;letter-spacing:3px;margin-bottom:10px;}
+.lp-tc-text{font-size:13px;color:var(--lp-cream);line-height:1.75;margin-bottom:16px;font-style:italic;}
+.lp-tc-author{display:flex;align-items:center;gap:9px;}
+.lp-tc-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#111;}
+.lp-tc-name{font-size:12px;font-weight:600;color:var(--lp-cream);}
+.lp-tc-biz{font-size:10px;color:var(--lp-creamsm);}
+
+/* ── FAQ ── */
+#lp-faq{background:var(--lp-s1);}
+.lp-faq-list{max-width:700px;margin:44px auto 0;display:flex;flex-direction:column;gap:3px;}
+.lp-faq-item{border:1px solid var(--lp-s3);border-radius:9px;overflow:hidden;margin-bottom:3px;}
+.lp-faq-q{padding:17px 20px;font-size:14px;font-weight:500;color:var(--lp-cream);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;transition:background .2s;gap:12px;}
+.lp-faq-q:hover{background:var(--lp-s2);}
+.lp-faq-arrow{color:var(--lp-gold);font-size:14px;transition:transform .25s;flex-shrink:0;}
+.lp-faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:all .3s ease;
+  font-size:13px;color:var(--lp-creamsm);line-height:1.75;}
+.lp-faq-item.open .lp-faq-a{max-height:300px;padding:0 20px 17px;}
+.lp-faq-item.open .lp-faq-arrow{transform:rotate(180deg);}
+.lp-faq-item.open .lp-faq-q{background:var(--lp-s2);}
+
+/* ── CTA FINAL ── */
+#lp-cta{padding:120px 48px;text-align:center;position:relative;overflow:hidden;background:var(--lp-bg);}
+.lp-cta-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:700px;height:500px;background:radial-gradient(ellipse,rgba(197,160,89,.1) 0%,transparent 65%);pointer-events:none;}
+.lp-cta-title{font-family:var(--lp-fft);font-size:clamp(32px,5vw,62px);color:var(--lp-cream);
+  letter-spacing:-2.5px;line-height:1.03;margin-bottom:18px;}
+.lp-cta-title em{font-style:italic;color:var(--lp-gold);}
+.lp-cta-sub{font-size:16px;color:var(--lp-creamsm);max-width:460px;margin:0 auto 36px;line-height:1.75;font-weight:300;}
+.lp-cta-form{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+.lp-cta-input{flex:1;min-width:200px;background:var(--lp-s2);border:1px solid var(--lp-s4);
+  border-radius:9px;padding:14px 16px;font-family:var(--lp-ff);font-size:14px;
+  color:var(--lp-cream);outline:none;transition:border-color .2s;}
+.lp-cta-input:focus{border-color:var(--lp-goldborder);}
+.lp-cta-input::placeholder{color:var(--lp-creamsm);}
+.lp-cta-note{font-size:11px;color:var(--lp-creamsm);margin-top:14px;}
+
+/* ── FOOTER ── */
+#lp-footer{background:var(--lp-bg);border-top:1px solid var(--lp-s2);padding:52px 48px 32px;}
+.lp-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.lp-footer-brand{font-family:var(--lp-fft);font-size:22px;color:var(--lp-gold);margin-bottom:10px;display:block;}
+.lp-footer-brand span{color:var(--lp-cream);font-weight:400;}
+.lp-footer-desc{font-size:12px;color:var(--lp-creamsm);line-height:1.75;max-width:240px;}
+.lp-footer-col-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--lp-cream);margin-bottom:14px;}
+.lp-footer-links{display:flex;flex-direction:column;gap:8px;}
+.lp-footer-links a{font-size:12px;color:var(--lp-creamsm);text-decoration:none;transition:color .2s;cursor:pointer;}
+.lp-footer-links a:hover{color:var(--lp-gold);}
+.lp-footer-bottom{border-top:1px solid var(--lp-s2);padding-top:22px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.lp-footer-copy{font-size:11px;color:var(--lp-creamsm);}
+.lp-fbadge{background:var(--lp-s1);border:1px solid var(--lp-s3);border-radius:5px;
+  padding:3px 9px;font-size:10px;color:var(--lp-creamsm);}
+
+/* ── APP PAGE ── */
+#app-page{background:var(--bg,#111010);min-height:100vh;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #lp-nav{padding:0 20px;}
+  .lp-nav-links{display:none;}
+  .lp-section{padding:64px 20px;}
+  #lp-hero{padding:90px 20px 60px;}
+  .lp-feat-grid,.lp-plans-grid,.lp-testi-grid,.lp-footer-grid,.lp-prob-grid{grid-template-columns:1fr;}
+  .lp-pc:nth-child(2){border-left:none;border-top:1px solid var(--lp-s3);}
+  .lp-pc:nth-child(4){border-left:none;}
+  .lp-hero-stats{gap:20px;}
+  .lp-hs-div{display:none;}
+}
+
+/* ════════════════════════════════
+   SYSTEM APP STYLES (from original)
+════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111010;--s1:#1a1918;--s2:#222120;--s3:#2a2826;--s4:#363330;
+  --gold:#c5a059;--goldl:#d4b574;--goldd:#9a7a38;--goldfaint:rgba(197,160,89,.08);--goldborder:rgba(197,160,89,.25);
+  --cream:#f0ece4;--creams:#b0a898;--creamsm:#6a6460;
+  --red:#d95555;--redfaint:rgba(217,85,85,.1);--redborder:rgba(217,85,85,.3);
+  --green:#52b87a;--greenfaint:rgba(82,184,122,.1);--greenborder:rgba(82,184,122,.25);
+  --blue:#4a9edd;--bluefaint:rgba(74,158,221,.1);
+  --orange:#e8873a;--orangefaint:rgba(232,135,58,.1);--orangeborder:rgba(232,135,58,.3);
+  --ff:'DM Sans',sans-serif;--fft:'Playfair Display',serif;
+  --r:10px;--rl:16px;--rxl:22px;
+}
+#root{background:var(--bg);font-family:var(--ff);color:var(--cream);border-radius:var(--rxl);overflow:hidden;min-height:640px;display:flex;flex-direction:column;}
+.scr{display:none;flex:1;flex-direction:column;}
+.scr.on{display:flex;}
+
+/* LANDING */
+#scr-landing{position:relative;align-items:center;justify-content:center;}
+.land-lines{position:absolute;inset:0;border-radius:var(--rxl);background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(197,160,89,.04) 39px,rgba(197,160,89,.04) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(197,160,89,.04) 39px,rgba(197,160,89,.04) 40px);pointer-events:none;}
+.land-inner{position:relative;display:flex;flex-direction:column;align-items:center;padding:36px 24px;flex:1;width:100%;}
+.land-logo{font-family:var(--fft);font-size:38px;color:var(--gold);letter-spacing:-1px;margin-bottom:4px;}
+.land-logo span{color:var(--cream);}
+.land-tagline{font-size:11px;color:var(--creamsm);letter-spacing:3px;text-transform:uppercase;margin-bottom:32px;}
+.land-main{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:520px;}
+.role-card{background:var(--s1);border:1px solid var(--s3);border-radius:var(--rl);padding:24px 20px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;gap:10px;}
+.role-card:hover{border-color:var(--goldborder);background:var(--s2);}
+.role-card.gold-card{border-color:var(--goldborder);}
+.role-card.gold-card:hover{border-color:var(--gold);background:var(--goldfaint);}
+.rc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;}
+.rc-title{font-family:var(--fft);font-size:17px;}
+.rc-sub{font-size:11px;color:var(--creamsm);line-height:1.5;}
+.rc-arrow{font-size:16px;color:var(--creamsm);align-self:flex-end;margin-top:4px;}
+.wa-preview-card{width:100%;max-width:520px;background:var(--s1);border:1px solid var(--greenborder);border-radius:var(--rl);padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .25s;margin-top:14px;}
+.wa-preview-card:hover{background:var(--greenfaint);border-color:var(--green);}
+.wa-preview-icon{width:42px;height:42px;border-radius:50%;background:var(--greenfaint);border:1px solid var(--greenborder);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wa-preview-title{font-size:13px;font-weight:600;color:var(--green);margin-bottom:2px;}
+.wa-preview-sub{font-size:11px;color:var(--creamsm);}
+.land-hint{margin-top:16px;font-size:10px;color:var(--creamsm);text-align:center;line-height:1.8;}
+
+/* WA SCREEN */
+#scr-wa{background:var(--bg);align-items:center;justify-content:center;}
+.wa-demo-wrap{width:100%;max-width:400px;display:flex;flex-direction:column;height:540px;}
+.wa-demo-header{background:var(--s1);border:1px solid var(--greenborder);border-radius:var(--rl) var(--rl) 0 0;padding:12px 16px;display:flex;align-items:center;gap:10px;}
+.wa-back-btn{background:transparent;border:none;color:var(--creamsm);font-family:var(--ff);font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px;padding:0;margin-right:4px;}
+.wa-back-btn:hover{color:var(--cream);}
+.wa-ico{width:34px;height:34px;border-radius:50%;background:var(--greenfaint);border:1px solid var(--greenborder);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wa-msgs-area{flex:1;background:#0d0d0d;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--greenborder);border-right:1px solid var(--greenborder);}
+.wa-msgs-area::-webkit-scrollbar{width:3px}.wa-msgs-area::-webkit-scrollbar-thumb{background:var(--s3)}
+.bbl{max-width:88%;border-radius:10px;padding:7px 10px;font-size:11px;line-height:1.6;}
+.bbl.b{background:var(--s2);border:1px solid var(--s3);color:var(--cream);align-self:flex-start;border-bottom-left-radius:2px;}
+.bbl.u{background:rgba(82,184,122,.14);border:1px solid var(--greenborder);color:#a0f0b8;align-self:flex-end;border-bottom-right-radius:2px;}
+.bbl.s{background:var(--bluefaint);border:1px solid rgba(74,158,221,.2);color:#90c0f0;align-self:center;text-align:center;width:100%;font-size:9px;}
+.bbl.pay-link{background:var(--orangefaint);border:1px solid var(--orangeborder);color:var(--orange);align-self:flex-start;border-bottom-left-radius:2px;}
+.bbl.onboarding{background:linear-gradient(135deg,#1a2010,#141a10);border:1px solid var(--greenborder);align-self:flex-start;border-bottom-left-radius:2px;max-width:96%;padding:0;overflow:hidden;}
+.ob-hdr{background:rgba(82,184,122,.12);border-bottom:1px solid var(--greenborder);padding:9px 12px;display:flex;align-items:center;gap:7px;}
+.ob-hdr-ico{width:22px;height:22px;border-radius:50%;background:var(--greenfaint);border:1px solid var(--greenborder);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ob-hdr-title{font-size:11px;font-weight:700;color:var(--green);}
+.ob-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;}
+.ob-msg{font-size:10px;color:var(--creams);line-height:1.6;}
+.ob-creds{background:rgba(0,0,0,.3);border:1px solid var(--s3);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;}
+.ob-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.ob-lbl{font-size:9px;color:var(--creamsm);text-transform:uppercase;letter-spacing:.5px;flex-shrink:0;}
+.ob-val{font-size:10px;font-weight:600;color:var(--cream);font-family:monospace;}
+.ob-div{border:none;border-top:1px solid var(--s3);margin:2px 0;}
+.ob-link-btn{background:var(--goldd);color:#111;border:none;border-radius:7px;padding:8px 10px;font-family:var(--ff);font-size:10px;font-weight:700;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;}
+.ob-link-btn:hover{background:var(--gold);}
+.ob-note{font-size:9px;color:var(--creamsm);text-align:center;line-height:1.5;}
+.wa-btns-wrap{display:flex;flex-direction:column;gap:3px;margin-top:6px;}
+.wa-btn{background:rgba(82,184,122,.08);border:1px solid var(--greenborder);color:var(--green);font-family:var(--ff);font-size:10px;font-weight:600;padding:5px 9px;border-radius:6px;cursor:pointer;text-align:left;transition:all .15s;}
+.wa-btn:hover:not(:disabled){background:rgba(82,184,122,.16);}
+.wa-btn:disabled{opacity:.3;cursor:not-allowed;}
+.day-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.day-pill{background:rgba(82,184,122,.08);border:1px solid var(--greenborder);color:var(--green);font-family:var(--ff);font-size:10px;font-weight:600;padding:5px 10px;border-radius:16px;cursor:pointer;transition:all .15s;}
+.day-pill:hover:not(:disabled){background:rgba(82,184,122,.18);}
+.day-pill:disabled{opacity:.3;cursor:not-allowed;}
+.wa-input-row{background:var(--s1);border:1px solid var(--greenborder);border-radius:0 0 var(--rl) var(--rl);padding:10px;display:flex;gap:8px;flex-shrink:0;}
+.wa-inp{flex:1;background:var(--s2);border:1px solid var(--s3);border-radius:18px;padding:7px 12px;color:var(--cream);font-size:11px;font-family:var(--ff);outline:none;}
+.wa-inp:focus{border-color:var(--goldborder);}
+.wa-inp::placeholder{color:var(--creamsm);}
+.wa-send-btn{background:var(--goldd);border:none;color:#111;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wa-send-btn:hover{background:var(--gold);}
+
+/* AUTH */
+#scr-auth{align-items:center;justify-content:center;}
+.auth-box{background:var(--s1);border:1px solid var(--s3);border-radius:var(--rl);padding:30px 26px;width:100%;max-width:330px;display:flex;flex-direction:column;gap:16px;}
+.auth-back{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--creamsm);cursor:pointer;width:fit-content;}
+.auth-back:hover{color:var(--cream);}
+.auth-title{font-family:var(--fft);font-size:22px;color:var(--gold);}
+.auth-sub{font-size:12px;color:var(--creamsm);margin-top:-6px;}
+.field-label{font-size:10px;font-weight:700;color:var(--creamsm);letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;}
+.inp{background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:11px 14px;font-size:13px;color:var(--cream);font-family:var(--ff);width:100%;outline:none;transition:border-color .2s;}
+.inp:focus{border-color:var(--goldborder);}
+.inp::placeholder{color:var(--creamsm);}
+.otp-inp{background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);width:46px;height:52px;text-align:center;font-size:22px;font-weight:600;color:var(--gold);font-family:var(--fft);outline:none;transition:border-color .2s;}
+.otp-inp:focus{border-color:var(--gold);}
+.btn-gold{background:var(--goldd);color:#111;border:none;border-radius:var(--r);padding:12px;font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;width:100%;transition:all .2s;}
+.btn-gold:hover{background:var(--gold);}
+.btn-gold:disabled{background:var(--s3);color:var(--creamsm);cursor:not-allowed;}
+.btn-ghost{background:transparent;color:var(--creamsm);border:1px solid var(--s3);border-radius:var(--r);padding:10px;font-family:var(--ff);font-size:12px;cursor:pointer;width:100%;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--goldborder);color:var(--cream);}
+.hint-green{background:var(--greenfaint);border:1px solid var(--greenborder);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--green);text-align:center;}
+.hint-red{background:var(--redfaint);border:1px solid var(--redborder);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--red);}
+.auth-hint{font-size:11px;color:var(--creamsm);text-align:center;}
+.auth-hint span{color:var(--gold);cursor:pointer;}
+
+/* APP SHELL */
+#scr-app{flex-direction:column;}
+.app-nav{background:var(--s1);border-bottom:1px solid var(--s3);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:48px;flex-shrink:0;}
+.nav-logo{font-family:var(--fft);font-size:16px;color:var(--gold);}
+.nav-logo span{color:var(--cream);}
+.nav-tabs{display:flex;gap:2px;}
+.ntab{padding:5px 12px;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;border:none;font-family:var(--ff);color:var(--creamsm);background:transparent;transition:all .2s;}
+.ntab.on{background:var(--goldfaint);color:var(--gold);border:1px solid var(--goldborder);}
+.ntab:hover:not(.on){color:var(--cream);}
+.nav-user{display:flex;align-items:center;gap:8px;}
+.nav-avatar{width:30px;height:30px;border-radius:50%;background:var(--goldfaint);border:1px solid var(--goldborder);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gold);}
+.nav-uname{font-size:11px;font-weight:600;}
+.nav-urole{font-size:9px;color:var(--creamsm);}
+.logout-btn{background:transparent;border:1px solid var(--s3);border-radius:6px;color:var(--creamsm);font-size:10px;font-family:var(--ff);padding:3px 8px;cursor:pointer;transition:all .2s;}
+.logout-btn:hover{border-color:var(--redborder);color:var(--red);}
+.app-body{flex:1;overflow:hidden;}
+.view{display:none;height:100%;overflow-y:auto;padding:14px;flex-direction:column;gap:12px;}
+.view.on{display:flex;}
+.view::-webkit-scrollbar{width:3px}.view::-webkit-scrollbar-thumb{background:var(--s3)}
+
+/* STATS */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.scard{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:10px 12px;}
+.sc-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--creamsm);margin-bottom:4px;}
+.sc-val{font-family:var(--fft);font-size:22px;color:var(--gold);}
+.sc-sub{font-size:9px;color:var(--creamsm);margin-top:2px;}
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:4px;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* AGENDA TOOLBAR */
+.agenda-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.day-nav{display:flex;align-items:center;gap:6px;}
+.day-nav-btn{background:var(--s2);border:1px solid var(--s3);color:var(--cream);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.day-nav-btn:hover{border-color:var(--goldborder);color:var(--gold);}
+.day-label-btn{background:var(--s2);border:1px solid var(--s3);color:var(--cream);font-family:var(--ff);font-size:11px;font-weight:600;padding:4px 12px;border-radius:7px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.day-label-btn:hover{border-color:var(--goldborder);color:var(--gold);}
+.day-label-btn.today{border-color:var(--goldborder);color:var(--gold);background:var(--goldfaint);}
+/* week picker dropdown */
+.week-picker{position:relative;}
+.week-dropdown{position:absolute;top:34px;left:0;background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:6px;z-index:50;min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:fadeIn .15s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.week-day-opt{padding:7px 10px;border-radius:6px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .15s;}
+.week-day-opt:hover{background:var(--s2);}
+.week-day-opt.sel{background:var(--goldfaint);color:var(--gold);}
+.week-day-opt.today-opt{color:var(--goldl);}
+.week-day-opt .appt-count{font-size:9px;background:var(--s3);padding:1px 6px;border-radius:10px;color:var(--creamsm);}
+/* view toggle */
+.view-toggle{display:flex;background:var(--s2);border:1px solid var(--s3);border-radius:7px;padding:2px;gap:2px;}
+.vt-btn{background:transparent;border:none;color:var(--creamsm);width:26px;height:26px;border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.vt-btn:hover{color:var(--cream);}
+.vt-btn.on{background:var(--goldfaint);color:var(--gold);}
+.vt-btn svg{width:14px;height:14px;}
+
+/* CALENDAR LIST */
+.cal-outer{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);overflow:hidden;}
+.cal-grid{display:grid;grid-template-columns:44px 1fr;}
+.t-slot{height:36px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:9px;color:var(--creamsm);border-bottom:1px solid rgba(255,255,255,.04);}
+.a-slot{height:36px;border-bottom:1px solid rgba(255,255,255,.04);position:relative;}
+.ab{position:absolute;inset:2px 3px;border-radius:6px;padding:2px 7px;font-size:9px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center;gap:5px;}
+.ab-g{background:rgba(197,160,89,.12);border:1px solid var(--goldborder);color:var(--goldl);}
+.ab-b{background:rgba(74,158,221,.1);border:1px solid rgba(74,158,221,.2);color:#7ec8f0;}
+.ab-wa{background:rgba(82,184,122,.12);border:1px solid var(--greenborder);color:var(--green);animation:slideIn .4s ease;}
+.ab-paid{background:rgba(232,135,58,.12);border:1px solid var(--orangeborder);color:var(--orange);}
+@keyframes slideIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
+.ab-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.empty-day{padding:24px;text-align:center;font-size:12px;color:var(--creamsm);}
+
+/* GRID VIEW */
+.grid-view{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.grid-cell{background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:8px 10px;min-height:54px;transition:border-color .2s;}
+.grid-cell.has-appt{border-color:var(--goldborder);background:rgba(197,160,89,.06);}
+.gc-time{font-size:9px;color:var(--creamsm);font-weight:600;margin-bottom:4px;}
+.gc-client{font-size:10px;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gc-svc{font-size:9px;color:var(--creamsm);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gc-badge{display:inline-block;font-size:8px;padding:1px 5px;border-radius:4px;margin-top:3px;}
+.grid-cell.empty .gc-time{color:var(--s4);}
+
+/* LIST VIEW (citas del día como cards) */
+.list-view{display:flex;flex-direction:column;gap:6px;}
+.appt-card{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:11px 14px;display:flex;align-items:center;gap:12px;transition:border-color .2s;}
+.appt-card:hover{border-color:var(--goldborder);}
+.ac-time{font-family:var(--fft);font-size:18px;color:var(--gold);min-width:48px;flex-shrink:0;}
+.ac-info{flex:1;min-width:0;}
+.ac-name{font-size:13px;font-weight:600;}
+.ac-svc{font-size:10px;color:var(--creamsm);margin-top:2px;}
+.ac-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.badge{display:inline-block;font-size:8px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap;}
+.badge-ok{background:var(--greenfaint);color:var(--green);border:1px solid var(--greenborder);}
+.badge-warn{background:var(--orangefaint);color:var(--orange);border:1px solid var(--orangeborder);}
+.badge-block{background:var(--redfaint);color:var(--red);border:1px solid var(--redborder);}
+.badge-wa{background:var(--greenfaint);color:var(--green);border:1px solid var(--greenborder);}
+.badge-web{background:var(--bluefaint);color:var(--blue);border:1px solid rgba(74,158,221,.25);}
+.badge-paid{background:var(--orangefaint);color:var(--orange);border:1px solid var(--orangeborder);}
+.sec-hdr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--creamsm);margin-bottom:8px;}
+
+/* CLIENTS */
+.table-wrap{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);overflow:hidden;}
+.th{display:grid;grid-template-columns:1fr 110px 72px 100px 90px;padding:8px 12px;background:var(--s2);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--creamsm);}
+.tr{display:grid;grid-template-columns:1fr 110px 72px 100px 90px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center;}
+.tr:last-child{border-bottom:none;}
+.tr:hover{background:rgba(255,255,255,.02);}
+.tr-name{font-size:12px;font-weight:500;}
+.tr-phone{font-size:10px;color:var(--creamsm);}
+.strikes{display:flex;gap:3px;align-items:center;}
+.sd{width:9px;height:9px;border-radius:50%;background:var(--s3);border:1px solid var(--s4);}
+.sd.on{background:var(--red);border-color:rgba(217,85,85,.5);}
+
+/* STRIKE BUTTON */
+.strike-add-btn{background:var(--redfaint);border:1px solid var(--redborder);color:var(--red);font-family:var(--ff);font-size:9px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:4px;}
+.strike-add-btn:hover{background:rgba(217,85,85,.2);}
+.strike-add-btn svg{width:10px;height:10px;flex-shrink:0;}
+.strike-add-btn:disabled{opacity:.35;cursor:not-allowed;}
+
+/* RESET BUTTON */
+.reset-btn{background:transparent;border:1px solid var(--s3);border-radius:6px;color:var(--creamsm);font-size:10px;font-family:var(--ff);padding:4px 10px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.reset-btn:hover{border-color:var(--orangeborder);color:var(--orange);}
+.reset-btn svg{width:12px;height:12px;}
+.popover-wrap{background:var(--s2);border:1px solid var(--orangeborder);border-radius:var(--r);padding:10px 14px;animation:slideIn .2s ease;}
+.rp-confirm{background:var(--orange);color:#111;border:none;border-radius:6px;font-size:10px;font-weight:700;padding:4px 12px;cursor:pointer;font-family:var(--ff);}
+.rp-cancel{background:transparent;border:1px solid var(--s3);color:var(--creamsm);border-radius:6px;font-size:10px;padding:4px 10px;cursor:pointer;font-family:var(--ff);}
+
+/* CLIENT BOOKING */
+.booking-card{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:14px;}
+.bc-step{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--creamsm);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.bc-num{width:18px;height:18px;border-radius:50%;background:var(--goldfaint);border:1px solid var(--goldborder);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gold);}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.svc-card{background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:10px 12px;cursor:pointer;transition:all .2s;}
+.svc-card:hover,.svc-card.sel{border-color:var(--goldborder);background:var(--goldfaint);}
+.svc-name{font-size:12px;font-weight:500;}
+.svc-price{font-family:var(--fft);font-size:15px;color:var(--gold);margin-top:3px;}
+.slots-wrap{display:flex;flex-wrap:wrap;gap:6px;}
+.slot{padding:5px 11px;border-radius:16px;border:1px solid var(--s3);font-size:10px;font-weight:600;cursor:pointer;transition:all .2s;background:var(--s2);}
+.slot:hover,.slot.sel{border-color:var(--gold);color:var(--gold);background:var(--goldfaint);}
+.confirm-btn{width:100%;padding:12px;background:var(--goldd);color:#111;border:none;border-radius:var(--r);font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px;}
+.confirm-btn:hover{background:var(--gold);}
+.confirm-btn:disabled{background:var(--s3);color:var(--creamsm);cursor:not-allowed;}
+.success-toast{background:var(--greenfaint);border:1px solid var(--greenborder);border-radius:var(--r);padding:10px 14px;font-size:11px;color:var(--green);text-align:center;animation:slideIn .3s ease;}
+.payment-gate{background:var(--s1);border:1px solid var(--redborder);border-radius:var(--rl);padding:20px;display:flex;flex-direction:column;gap:14px;}
+.pg-hdr{display:flex;align-items:flex-start;gap:12px;}
+.pg-ico{width:44px;height:44px;border-radius:12px;background:var(--redfaint);border:1px solid var(--redborder);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pg-title{font-family:var(--fft);font-size:17px;color:var(--red);margin-bottom:3px;}
+.pg-sub{font-size:11px;color:var(--creamsm);line-height:1.6;}
+.strike-big{width:13px;height:13px;border-radius:50%;}
+.strike-big.on{background:var(--red);}
+.strike-big.off{background:var(--s3);border:1px solid var(--s4);}
+.pg-div{border:none;border-top:1px solid var(--s3);}
+.pg-svc-sum{background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}
+.pg-svc-name{font-size:12px;font-weight:600;}
+.pg-svc-slot{font-size:10px;color:var(--creamsm);margin-top:2px;}
+.pg-price{font-family:var(--fft);font-size:20px;color:var(--gold);}
+.pg-link-box{background:var(--s2);border:1px solid var(--orangeborder);border-radius:var(--r);padding:11px 14px;display:flex;align-items:center;gap:8px;}
+.pg-link-url{font-size:10px;color:var(--orange);font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;}
+.pg-copy-btn{background:var(--orangefaint);border:1px solid var(--orangeborder);color:var(--orange);font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:var(--ff);white-space:nowrap;flex-shrink:0;}
+.btn-pay{width:100%;padding:13px;background:var(--orange);color:#111;border:none;border-radius:var(--r);font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-pay:hover{background:#f0974a;}
+.btn-pay-ghost{width:100%;padding:10px;background:transparent;color:var(--creamsm);border:1px solid var(--s3);border-radius:var(--r);font-family:var(--ff);font-size:12px;cursor:pointer;}
+.pay-processing{background:var(--s1);border:1px solid var(--orangeborder);border-radius:var(--rl);padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;}
+.pay-spinner{width:44px;height:44px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--orange);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pay-success{background:var(--s1);border:1px solid var(--greenborder);border-radius:var(--rl);padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:slideIn .35s ease;}
+.pay-check{width:52px;height:52px;border-radius:50%;background:var(--greenfaint);border:2px solid var(--greenborder);display:flex;align-items:center;justify-content:center;}
+.pay-success-title{font-family:var(--fft);font-size:18px;color:var(--green);}
+.pay-receipt{background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:12px 14px;width:100%;text-align:left;display:flex;flex-direction:column;gap:6px;}
+.pay-receipt-row{display:flex;justify-content:space-between;font-size:11px;}
+.pay-receipt-row .label{color:var(--creamsm);}
+.pay-receipt-row .val{font-weight:600;}
+.pay-receipt-row .val-gold{font-weight:600;color:var(--gold);}
+.btn-book-now{width:100%;padding:12px;background:var(--goldd);color:#111;border:none;border-radius:var(--r);font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;}
+.btn-book-now:hover{background:var(--gold);}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.prod-card{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:12px;transition:border-color .2s;}
+.prod-card:hover{border-color:var(--goldborder);}
+.prod-emo{font-size:26px;margin-bottom:6px;}
+.prod-n{font-size:12px;font-weight:600;margin-bottom:2px;}
+.prod-p{font-family:var(--fft);font-size:15px;color:var(--gold);margin-bottom:8px;}
+.prod-btn{width:100%;background:var(--goldd);color:#111;border:none;font-family:var(--ff);font-size:10px;font-weight:700;padding:7px;border-radius:7px;cursor:pointer;}
+.prod-btn:hover{background:var(--gold);}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:100;border-radius:var(--rxl);}
+.modal-box{background:var(--s1);border:1px solid var(--goldborder);border-radius:var(--rl);padding:22px;text-align:center;max-width:200px;animation:slideIn .3s ease;}
+.modal-title{font-family:var(--fft);font-size:15px;color:var(--gold);margin-bottom:2px;}
+.modal-sub{font-size:9px;color:var(--creamsm);margin-bottom:10px;}
+.modal-close{margin-top:12px;background:transparent;border:1px solid var(--s3);color:var(--creamsm);font-size:10px;padding:5px 16px;border-radius:6px;cursor:pointer;font-family:var(--ff);}
+
+/* STRIKE MODAL */
+.strike-modal-box{background:var(--s1);border:1px solid var(--redborder);border-radius:var(--rl);padding:24px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px;animation:slideIn .2s ease;}
+.sm-title{font-family:var(--fft);font-size:18px;color:var(--red);}
+.sm-sub{font-size:11px;color:var(--creamsm);margin-top:-6px;line-height:1.6;}
+.sm-client-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;}
+.sm-client-row{display:flex;align-items:center;justify-content:space-between;background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:9px 12px;transition:border-color .2s;}
+.sm-client-row:hover{border-color:var(--redborder);}
+.sm-client-name{font-size:12px;font-weight:600;}
+.sm-client-phone{font-size:10px;color:var(--creamsm);}
+.sm-strikes{display:flex;gap:4px;}
+.sm-sd{width:10px;height:10px;border-radius:50%;background:var(--s3);border:1px solid var(--s4);}
+.sm-sd.on{background:var(--red);border-color:rgba(217,85,85,.5);}
+.sm-add-btn{background:var(--redfaint);border:1px solid var(--redborder);color:var(--red);font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:var(--ff);white-space:nowrap;transition:all .2s;}
+.sm-add-btn:hover{background:rgba(217,85,85,.2);}
+.sm-add-btn:disabled{opacity:.35;cursor:not-allowed;}
+.sm-max-note{font-size:9px;color:var(--creamsm);text-align:center;}
+.sm-close-btn{background:transparent;border:1px solid var(--s3);color:var(--creamsm);border-radius:var(--r);padding:9px;font-family:var(--ff);font-size:12px;cursor:pointer;transition:all .2s;}
+.sm-close-btn:hover{border-color:var(--goldborder);color:var(--cream);}
+
+
+/* ── MI PLAN / CHURN ────────────────────────────────── */
+.plan-page{padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;height:100%;}
+.plan-header{background:var(--s2);border:1px solid var(--s3);border-radius:12px;padding:20px;}
+.plan-badge{display:inline-flex;align-items:center;gap:6px;background:var(--goldf);border:1px solid var(--goldb);border-radius:20px;padding:3px 11px;font-size:9px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.plan-name-big{font-family:var(--fft);font-size:22px;color:var(--cream);letter-spacing:-.5px;margin-bottom:4px;}
+.plan-price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:8px;}
+.plan-price-num{font-family:var(--fft);font-size:32px;color:var(--gold);}
+.plan-price-sub{font-size:12px;color:var(--creamsm);}
+.plan-setup-badge{background:rgba(232,135,58,.08);border:1px solid rgba(232,135,58,.2);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--orange);display:inline-block;}
+.plan-months-bar{background:var(--s3);border-radius:8px;overflow:hidden;height:8px;margin:10px 0 4px;}
+.plan-months-fill{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--goldd),var(--gold));transition:width .6s ease;}
+.plan-months-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--creamsm);}
+.plan-feats-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.pf-item{background:var(--s1);border:1px solid var(--s3);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cream);}
+.pf-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.pf-ok{background:rgba(82,184,122,.1);border:1px solid rgba(82,184,122,.2);}
+.commitment-box{background:rgba(232,135,58,.06);border:1px solid rgba(232,135,58,.2);border-radius:10px;padding:14px 16px;}
+.cb-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--orange);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.cb-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+.cb-lbl{color:var(--creamsm);}
+.cb-val{color:var(--cream);font-weight:600;}
+.cb-val.red{color:var(--red);}
+.cb-val.green{color:var(--green);}
+.cancel-section{border-top:1px solid var(--s3);padding-top:14px;}
+.cancel-hint{font-size:11px;color:var(--creamsm);margin-bottom:10px;line-height:1.6;}
+.btn-cancel-sub{background:transparent;border:1px solid rgba(217,85,85,.3);color:var(--red);padding:9px 18px;border-radius:8px;font-family:var(--ff);font-size:12px;cursor:pointer;transition:all .2s;}
+.btn-cancel-sub:hover{background:rgba(217,85,85,.06);}
+/* churn modal */
+.churn-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;}
+.churn-overlay.open{display:flex;}
+.churn-modal{background:var(--s1);border:1px solid rgba(217,85,85,.3);border-radius:14px;max-width:420px;width:100%;overflow:hidden;animation:cmIn .35s cubic-bezier(.4,0,.2,1);}
+@keyframes cmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.cm-header{padding:20px 22px 16px;border-bottom:1px solid var(--s3);}
+.cm-ico{width:42px;height:42px;border-radius:11px;background:rgba(217,85,85,.08);border:1px solid rgba(217,85,85,.25);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px;}
+.cm-title{font-family:var(--fft);font-size:19px;color:var(--red);letter-spacing:-.5px;margin-bottom:3px;}
+.cm-sub{font-size:12px;color:var(--creamsm);line-height:1.6;}
+.cm-body{padding:18px 22px;}
+.cm-warn{background:rgba(232,135,58,.07);border:1px solid rgba(232,135,58,.22);border-radius:8px;padding:13px 14px;margin-bottom:14px;}
+.cm-warn-title{font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.cm-item{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
+.cm-item-lbl{color:var(--creamsm);}
+.cm-sep{border:none;border-top:1px dashed var(--s4);margin:7px 0;}
+.cm-total{display:flex;justify-content:space-between;font-size:14px;font-weight:700;}
+.cm-total-lbl{color:var(--orange);}
+.cm-total-val{color:var(--orange);}
+.cm-perm{background:rgba(217,85,85,.06);border:1px solid rgba(217,85,85,.2);border-radius:8px;padding:11px 13px;margin-bottom:16px;font-size:12px;color:var(--cream);display:flex;gap:8px;line-height:1.6;}
+.cm-actions{display:flex;flex-direction:column;gap:7px;}
+.btn-stay-big{background:var(--goldd);color:#111;border:none;padding:13px;border-radius:8px;font-family:var(--ff);font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:all .2s;}
+.btn-stay-big:hover{background:var(--gold);}
+.btn-confirm-cancel{background:transparent;border:1px solid rgba(217,85,85,.3);color:var(--red);padding:10px;border-radius:8px;font-family:var(--ff);font-size:12px;cursor:pointer;width:100%;transition:all .2s;}
+.btn-confirm-cancel:hover{background:rgba(217,85,85,.06);}
+.cm-note{font-size:11px;color:var(--creamsm);text-align:center;margin-top:8px;line-height:1.5;}
+
+
+/* ── MODO URGENCIA ────────────────────────────────── */
+.urgency-btn{
+  background:rgba(217,85,85,.08);border:1px solid rgba(217,85,85,.3);
+  color:var(--red);font-family:var(--ff);font-size:11px;font-weight:700;
+  padding:6px 12px;border-radius:7px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:all .2s;
+}
+.urgency-btn:hover{background:rgba(217,85,85,.15);}
+.urgency-btn.active{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* Urgency overlay */
+.urg-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:4000;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.urg-overlay.open{display:flex;}
+.urg-modal{
+  background:var(--s1);border:2px solid rgba(217,85,85,.5);
+  border-radius:14px;max-width:460px;width:100%;
+  animation:urgIn .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes urgIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.urg-header{
+  background:rgba(217,85,85,.08);border-bottom:1px solid rgba(217,85,85,.2);
+  padding:18px 22px;display:flex;align-items:center;gap:12px;
+}
+.urg-ico{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(217,85,85,.1);border:1px solid rgba(217,85,85,.3);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.urg-title{font-family:var(--fft);font-size:18px;color:var(--red);letter-spacing:-.5px;margin-bottom:2px;}
+.urg-sub{font-size:12px;color:var(--creamsm);line-height:1.5;}
+.urg-body{padding:18px 22px;display:flex;flex-direction:column;gap:12px;}
+.urg-citas-title{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.8px;color:var(--creamsm);margin-bottom:8px;
+}
+.urg-cita-row{
+  background:var(--s2);border:1px solid var(--s3);border-radius:8px;
+  padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.urg-cita-time{font-family:var(--fft);font-size:16px;color:var(--gold);min-width:44px;}
+.urg-cita-name{font-size:11px;font-weight:600;color:var(--cream);}
+.urg-cita-svc{font-size:10px;color:var(--creamsm);}
+.urg-cita-status{
+  font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;
+  background:rgba(232,135,58,.1);color:var(--orange);border:1px solid rgba(232,135,58,.25);
+  white-space:nowrap;
+}
+.urg-msg-box{display:flex;flex-direction:column;gap:6px;}
+.urg-msg-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--creamsm);}
+.urg-msg-preview{
+  background:#0a0908;border:1px solid var(--s3);border-radius:8px;
+  padding:12px 14px;font-size:11px;color:var(--cream);line-height:1.7;
+  font-family:var(--ff);white-space:pre-wrap;
+}
+.urg-msg-preview b{color:var(--gold);}
+.urg-actions{display:flex;flex-direction:column;gap:7px;}
+.urg-confirm-btn{
+  background:var(--red);color:#fff;border:none;
+  padding:13px;border-radius:8px;font-family:var(--ff);
+  font-size:13px;font-weight:700;cursor:pointer;width:100%;transition:all .2s;
+}
+.urg-confirm-btn:hover{background:#c04040;}
+.urg-cancel-btn{
+  background:transparent;color:var(--creamsm);
+  border:1px solid var(--s3);padding:10px;border-radius:8px;
+  font-family:var(--ff);font-size:12px;cursor:pointer;width:100%;transition:all .2s;
+}
+.urg-cancel-btn:hover{border-color:var(--s4);color:var(--cream);}
+.urg-note{font-size:10px;color:var(--creamsm);text-align:center;line-height:1.5;}
+
+/* Urgency active banner */
+.urg-banner{
+  background:rgba(217,85,85,.1);border:1px solid rgba(217,85,85,.3);
+  border-radius:8px;padding:10px 14px;
+  display:none;align-items:center;gap:10px;
+  font-size:12px;color:var(--red);font-weight:600;
+  margin-bottom:8px;
+}
+.urg-banner.show{display:flex;}
+.urg-banner-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--red);
+  flex-shrink:0;animation:urgBlink 1.2s infinite;
+}
+@keyframes urgBlink{0%,100%{opacity:1}50%{opacity:.3}}
+
+
+/* ── BARBER QUICK BOOK ─────────────────────────────────── */
+.bb-btn{
+  background:var(--goldd);color:#111;border:none;
+  font-family:var(--ff);font-size:11px;font-weight:700;
+  padding:6px 12px;border-radius:7px;cursor:pointer;
+  display:flex;align-items:center;gap:5px;transition:all .2s;
+  white-space:nowrap;
+}
+.bb-btn:hover{background:var(--gold);}
+
+/* Modal */
+.bbk-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:4000;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.bbk-overlay.open{display:flex;}
+.bbk-modal{
+  background:var(--s1);border:1px solid var(--goldborder);
+  border-radius:14px;width:100%;max-width:440px;
+  max-height:90vh;overflow-y:auto;
+  animation:bbkIn .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes bbkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.bbk-header{
+  padding:18px 22px 14px;border-bottom:1px solid var(--s3);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  position:sticky;top:0;background:var(--s1);z-index:2;
+}
+.bbk-title-row{display:flex;align-items:center;gap:10px;}
+.bbk-ico{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--goldf);border:1px solid var(--goldborder);
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+}
+.bbk-title{font-family:var(--fft);font-size:17px;color:var(--cream);letter-spacing:-.5px;margin-bottom:2px;}
+.bbk-sub{font-size:11px;color:var(--creamsm);}
+.bbk-close{
+  background:transparent;border:1px solid var(--s3);color:var(--creamsm);
+  width:28px;height:28px;border-radius:6px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+  transition:all .2s;
+}
+.bbk-close:hover{border-color:var(--s4);color:var(--cream);}
+
+.bbk-body{padding:16px 22px;display:flex;flex-direction:column;gap:14px;}
+
+/* Step label */
+.bbk-step{
+  font-size:9px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;color:var(--creamsm);margin-bottom:8px;
+  display:flex;align-items:center;gap:7px;
+}
+.bbk-step-num{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--goldf);border:1px solid var(--goldborder);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;
+}
+.bbk-step-num.done{background:rgba(82,184,122,.1);border-color:rgba(82,184,122,.25);color:var(--green);}
+
+/* Client field */
+.bbk-field{display:flex;flex-direction:column;gap:5px;}
+.bbk-label{font-size:10px;font-weight:600;color:var(--creamsm);text-transform:uppercase;letter-spacing:.5px;}
+.bbk-input{
+  background:var(--s2);border:1px solid var(--s3);border-radius:8px;
+  padding:9px 12px;font-family:var(--ff);font-size:13px;color:var(--cream);
+  outline:none;width:100%;transition:border-color .2s;
+}
+.bbk-input:focus{border-color:var(--goldborder);}
+.bbk-input::placeholder{color:var(--creamsm);}
+
+/* Client suggestions */
+.bbk-suggestions{
+  background:var(--s2);border:1px solid var(--s3);border-radius:8px;
+  overflow:hidden;display:none;max-height:160px;overflow-y:auto;
+}
+.bbk-sug-item{
+  padding:9px 12px;font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--s3);transition:background .15s;
+}
+.bbk-sug-item:last-child{border-bottom:none;}
+.bbk-sug-item:hover{background:var(--s3);}
+.bbk-sug-name{font-weight:600;color:var(--cream);}
+.bbk-sug-phone{font-size:10px;color:var(--creamsm);font-family:var(--fm);}
+.bbk-sug-badge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:8px;}
+
+/* Walk-in option */
+.bbk-walkin{
+  background:var(--goldf);border:1px solid var(--goldborder);border-radius:8px;
+  padding:10px 12px;display:flex;align-items:center;gap:8px;
+  cursor:pointer;transition:all .2s;
+}
+.bbk-walkin:hover{background:rgba(197,160,89,.14);}
+.bbk-walkin-ico{font-size:16px;}
+.bbk-walkin-t{font-size:12px;font-weight:600;color:var(--gold);}
+.bbk-walkin-s{font-size:10px;color:var(--creamsm);}
+
+/* Service grid */
+.bbk-svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.bbk-svc{
+  background:var(--s2);border:1px solid var(--s3);border-radius:8px;
+  padding:9px 11px;cursor:pointer;transition:all .2s;
+}
+.bbk-svc:hover{border-color:var(--goldborder);}
+.bbk-svc.sel{background:var(--goldf);border-color:var(--goldborder);}
+.bbk-svc-name{font-size:11px;font-weight:600;color:var(--cream);margin-bottom:2px;}
+.bbk-svc-price{font-family:var(--fft);font-size:14px;color:var(--gold);}
+
+/* Slot grid */
+.bbk-slot-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.bbk-slot{
+  padding:5px 10px;border-radius:18px;
+  border:1px solid var(--s3);font-size:11px;font-weight:600;
+  color:var(--cream);background:var(--s2);cursor:pointer;transition:all .2s;
+}
+.bbk-slot:hover{border-color:var(--goldborder);}
+.bbk-slot.sel{border-color:var(--gold);color:var(--gold);background:var(--goldf);}
+.bbk-slot.taken{
+  opacity:.35;cursor:not-allowed;
+  text-decoration:line-through;color:var(--creamsm);
+}
+/* Day buttons — separate class to avoid collision with slot buttons */
+.bbk-day{
+  padding:5px 10px;border-radius:18px;
+  border:1px solid var(--s3);font-size:11px;font-weight:600;
+  color:var(--cream);background:var(--s2);cursor:pointer;transition:all .2s;
+}
+.bbk-day:hover{border-color:var(--goldborder);}
+.bbk-day.sel{border-color:var(--gold);color:var(--gold);background:var(--goldf);}
+
+/* Summary */
+.bbk-summary{
+  background:var(--s2);border:1px solid var(--s3);border-radius:8px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:6px;
+}
+.bbk-sum-row{display:flex;justify-content:space-between;font-size:12px;}
+.bbk-sum-lbl{color:var(--creamsm);}
+.bbk-sum-val{color:var(--cream);font-weight:600;}
+.bbk-sum-val.gold{color:var(--gold);}
+
+/* Channel selector */
+.bbk-channels{display:flex;gap:6px;}
+.bbk-ch{
+  flex:1;background:var(--s2);border:1px solid var(--s3);border-radius:8px;
+  padding:8px;text-align:center;cursor:pointer;transition:all .2s;
+}
+.bbk-ch:hover{border-color:var(--s4);}
+.bbk-ch.sel{background:var(--goldf);border-color:var(--goldborder);}
+.bbk-ch-ico{font-size:16px;margin-bottom:3px;}
+.bbk-ch-lbl{font-size:9px;font-weight:600;color:var(--creamsm);}
+.bbk-ch.sel .bbk-ch-lbl{color:var(--gold);}
+
+/* Confirm button */
+.bbk-confirm{
+  background:var(--goldd);color:#111;border:none;
+  padding:12px;border-radius:8px;font-family:var(--ff);
+  font-size:13px;font-weight:700;cursor:pointer;width:100%;transition:all .2s;
+}
+.bbk-confirm:hover{background:var(--gold);}
+.bbk-confirm:disabled{opacity:.4;cursor:not-allowed;}
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     LANDING PAGE
+════════════════════════════════ -->
+<div id="lp-page">
+
+  <!-- NAV -->
+  <nav id="lp-nav">
+    <div class="lp-nav-logo" onclick="lpScrollTo('#lp-hero')">Barber<span>Flow</span></div>
+    <div class="lp-nav-links">
+      <a onclick="lpScrollTo('#lp-features')">Características</a>
+      <a onclick="lpScrollTo('#lp-precios')">Precios</a>
+      <a onclick="lpScrollTo('#lp-testimonios')">Clientes</a>
+      <a onclick="lpScrollTo('#lp-faq')">FAQ</a>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="lp-btn-outline" onclick="openLogin()">Iniciar sesión</button>
+      <button class="lp-btn-primary" onclick="lpOpenWA()">Contratar ahora →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="lp-hero">
+    <div class="lp-hero-grid"></div>
+    <div class="lp-hero-glow"></div>
+    <div class="lp-badge"><span class="lp-badge-dot"></span>Sistema Premium · México 2026</div>
+    <h1 class="lp-hero-title">
+      El sistema que tu<br>
+      barbería <em>necesita</em><br>
+      <span class="dim">hecho a tu medida</span>
+    </h1>
+    <p class="lp-hero-sub">
+      Sincroniza WhatsApp y web, elimina las citas perdidas con strikes, vende con QR.
+      Todo con <strong>tu logo, tus colores y tu identidad.</strong>
+    </p>
+    <div class="lp-hero-btns">
+      <button class="lp-hero-btn-main" onclick="lpOpenWA()">Contratar ahora →</button>
+      <button class="lp-btn-outline" onclick="openLogin()">Acceder al sistema</button>
+    </div>
+    <div class="lp-hero-stats">
+      <div class="lp-hs"><span class="lp-hs-v">24/7</span><div class="lp-hs-l">Bot activo todo el año</div></div>
+      <div class="lp-hs-div"></div>
+      <div class="lp-hs"><span class="lp-hs-v" id="lp-cnt2">0</span><div class="lp-hs-l">Citas gestionadas/mes</div></div>
+      <div class="lp-hs-div"></div>
+      <div class="lp-hs"><span class="lp-hs-v" id="lp-cnt3">0</span><div class="lp-hs-l">Clientes por barbería</div></div>
+      <div class="lp-hs-div"></div>
+      <div class="lp-hs"><span class="lp-hs-v">7 días</span><div class="lp-hs-l">Setup completo</div></div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <div class="lp-logos">
+    <div class="lp-logos-lbl">Utilizado por barberías premium en México</div>
+    <div class="lp-logos-row">
+      <span class="lp-logo-item">Blade &amp; Co.</span>
+      <span class="lp-logo-item">El Corte Fino</span>
+      <span class="lp-logo-item">Gentlemen's Cut</span>
+      <span class="lp-logo-item">Don Navaja</span>
+      <span class="lp-logo-item">Crew Barber</span>
+      <span class="lp-logo-item">The Razor Club</span>
+    </div>
+  </div>
+
+  <!-- PROBLEMA -->
+  <section id="lp-problema" class="lp-section">
+    <div style="text-align:center;max-width:600px;margin:0 auto;" class="lp-reveal">
+      <div class="lp-sec-label">El problema</div>
+      <h2 class="lp-sec-title">¿Cuánto pierdes <em>cada semana</em>?</h2>
+      <p class="lp-sec-sub">Los barberos pierden en promedio <strong>3–5 citas semanales</strong> por citas perdidas y canales sin sincronía.</p>
+    </div>
+    <div class="lp-prob-grid lp-reveal">
+      <div class="lp-pc"><div class="lp-pc-ico">👻</div><div class="lp-pc-title">Clientes fantasma</div><div class="lp-pc-desc">Confirman y no llegan. El horario se pierde sin cobrar nada.</div><div class="lp-pc-cost">−$560 por cita perdida promedio</div></div>
+      <div class="lp-pc"><div class="lp-pc-ico">📱</div><div class="lp-pc-title">Citas duplicadas</div><div class="lp-pc-desc">WhatsApp, Instagram y llamadas sin sincronía. El mismo horario se agenda dos veces.</div><div class="lp-pc-cost">3 conflictos por semana</div></div>
+      <div class="lp-pc"><div class="lp-pc-ico">⏰</div><div class="lp-pc-title">Tiempo perdido</div><div class="lp-pc-desc">2–3 horas diarias respondiendo mensajes y confirmando citas manualmente.</div><div class="lp-pc-cost">15 horas semanales desperdiciadas</div></div>
+      <div class="lp-pc"><div class="lp-pc-ico">📊</div><div class="lp-pc-title">Cero visibilidad</div><div class="lp-pc-desc">No sabes tus ingresos reales, qué servicios funcionan ni tus mejores clientes.</div><div class="lp-pc-cost">Decisiones a ciegas</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="lp-features" class="lp-section">
+    <div style="text-align:center;max-width:600px;margin:0 auto;" class="lp-reveal">
+      <div class="lp-sec-label">Características</div>
+      <h2 class="lp-sec-title">Todo incluido, <em>todo personalizado</em></h2>
+      <p class="lp-sec-sub">Un sistema completo con <strong>tu marca, tus servicios y tu identidad visual.</strong></p>
+    </div>
+    <div class="lp-feat-grid lp-reveal">
+      <div class="lp-fc featured"><div class="lp-fc-ico">📅</div><div class="lp-fc-title">Agenda Omnicanal</div><div class="lp-fc-desc">Sincronización en tiempo real entre WhatsApp y web. Sin duplicados, sin confusión.</div><span class="lp-tag lp-tag-gold">Tiempo real</span></div>
+      <div class="lp-fc"><div class="lp-fc-ico">⚡</div><div class="lp-fc-title">Sistema de Strikes</div><div class="lp-fc-desc">1 strike = advertencia, 2 = pago anticipado, 3 = bloqueo total automático. Fin de los citas perdidas.</div><span class="lp-tag lp-tag-orange">Anti cita perdida</span></div>
+      <div class="lp-fc"><div class="lp-fc-ico">🤖</div><div class="lp-fc-title">Bot WhatsApp 24/7</div><div class="lp-fc-desc">Recibe clientes, agenda citas y registra usuarios automáticamente. Los 7 días, las 24 horas.</div><span class="lp-tag lp-tag-green">Automatización</span></div>
+      <div class="lp-fc"><div class="lp-fc-ico">🛍️</div><div class="lp-fc-title">E-Commerce con QR</div><div class="lp-fc-desc">Vende productos con códigos QR únicos. Tus clientes compran antes de llegar o en tu silla.</div><span class="lp-tag lp-tag-blue">Ingresos extra</span></div>
+      <div class="lp-fc"><div class="lp-fc-ico">📊</div><div class="lp-fc-title">Dashboard Inteligente</div><div class="lp-fc-desc">3 modos de vista, estadísticas en tiempo real, historial de clientes con notas y fotos.</div><span class="lp-tag lp-tag-gold">Datos accionables</span></div>
+      <div class="lp-fc"><div class="lp-fc-ico">🎨</div><div class="lp-fc-title">100% a Tu Medida</div><div class="lp-fc-desc">Tu logo, colores, servicios, precios y horario. Tus clientes ven tu marca, no la nuestra.</div><span class="lp-tag lp-tag-green">Personalización total</span></div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section id="lp-precios" class="lp-section">
+    <div style="text-align:center;max-width:620px;margin:0 auto;" class="lp-reveal">
+      <div class="lp-sec-label">Planes y precios</div>
+      <h2 class="lp-sec-title">Elige tu <em>plan</em></h2>
+      <p class="lp-sec-sub">Setup único + mensualidad fija. Sin contratos anuales. <strong>Cancela cuando quieras.</strong></p>
+    </div>
+    <div class="lp-plans-grid lp-reveal">
+      <!-- ESTÁNDAR -->
+      <div class="lp-plan">
+        <div class="lp-plan-name">Estándar</div>
+        <div class="lp-plan-price"><sup>$</sup>599<sub>/mes</sub></div>
+        <div class="lp-plan-setup">Setup único: <strong>$4,999 MXN</strong></div>
+        <div class="lp-plan-domain"><strong>🌐 Dominio propio incluido el 1er año</strong><br>Renovación año 2+: $450 MXN/año</div>
+        <div class="lp-plan-feats">
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>1 barbero · 1 sucursal</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Sitio web personalizado completo</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Bot WhatsApp 24/7</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Agenda omnicanal + Sistema de Strikes</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>E-Commerce con códigos QR</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Recordatorios automáticos</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Reportes e ingresos</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Setup completo en 7 días</div>
+          <div class="lp-pf-sep"></div>
+          <div class="lp-pf"><div class="lp-pf-ico no">×</div>Múltiples barberos</div>
+          <div class="lp-pf"><div class="lp-pf-ico no">×</div>Marketing automation</div>
+        </div>
+        <button class="lp-plan-btn lp-plan-btn-out" onclick="lpOpenWA('Estándar')">Contratar Estándar →</button>
+      </div>
+      <!-- PRO -->
+      <div class="lp-plan pop">
+        <div class="lp-plan-badge">MÁS COMPLETO</div>
+        <div class="lp-plan-name">Pro</div>
+        <div class="lp-plan-price"><sup>$</sup>1,199<sub>/mes</sub></div>
+        <div class="lp-plan-setup">Setup único: <strong>$8,999 MXN</strong></div>
+        <div class="lp-plan-domain"><strong>🌐 Dominio propio incluido el 1er año</strong><br>Renovación año 2+: $450 MXN/año</div>
+        <div class="lp-plan-feats">
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Hasta 5 barberos · Hasta 3 sucursales</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Todo lo del plan Estándar</div>
+          <div class="lp-pf-sep"></div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Agendas independientes por barbero</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Cálculo de comisiones</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Comparativa de rendimiento</div>
+          <div class="lp-pf-sep"></div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Campañas WhatsApp masivas</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Mensaje automático de cumpleaños</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Reseña Google automática post-corte</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Mensaje de reactivación automático</div>
+          <div class="lp-pf yes"><div class="lp-pf-ico ok">✓</div>Onboarding presencial o extendido</div>
+        </div>
+        <button class="lp-plan-btn lp-plan-btn-gold" onclick="lpOpenWA('Pro')">Contratar Pro →</button>
+      </div>
+    </div>
+
+    <!-- PROMO (hidden by default, activate with activatePromo()) -->
+    <div id="lp-promo">
+      <div class="lp-promo-title">🎉 Promoción activa</div>
+      <div class="lp-promo-desc" id="lp-promo-desc">Ingresa tu código para aplicar el descuento.</div>
+      <div class="lp-promo-form">
+        <input class="lp-promo-inp" id="lp-promo-code" placeholder="CÓDIGO" maxlength="20">
+        <button class="lp-promo-btn" onclick="applyPromoCode()">Aplicar</button>
+      </div>
+      <div id="lp-promo-msg"></div>
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--lp-creamsm);margin-top:16px;" class="lp-reveal">
+      ¿Necesitas algo diferente? <a style="color:var(--lp-gold);text-decoration:none;cursor:pointer;" onclick="lpScrollTo('#lp-cta')">Contáctanos →</a>
+    </p>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="lp-testimonios" class="lp-section">
+    <div style="text-align:center;max-width:600px;margin:0 auto;" class="lp-reveal">
+      <div class="lp-sec-label">Testimonios</div>
+      <h2 class="lp-sec-title">Lo que dicen nuestros <em>barberos</em></h2>
+    </div>
+    <div class="lp-testi-grid lp-reveal">
+      <div class="lp-tc"><div class="lp-tc-stars">★★★★★</div><div class="lp-tc-text">"Perdía 4 citas semanales por clientes que no llegaban. Con los strikes de BarberFlow, ahora pagan o vienen. Recuperé más de $2,000 al mes."</div><div class="lp-tc-author"><div class="lp-tc-av" style="background:#9a7a38;">JR</div><div><div class="lp-tc-name">Jorge Ramírez</div><div class="lp-tc-biz">Blade &amp; Co. — CDMX</div></div></div></div>
+      <div class="lp-tc"><div class="lp-tc-stars">★★★★★</div><div class="lp-tc-text">"El bot de WhatsApp es increíble. Mis clientes se agendan solos a las 2am. Amanezco con el horario lleno sin haber respondido un solo mensaje."</div><div class="lp-tc-author"><div class="lp-tc-av" style="background:#185fa5;">MC</div><div><div class="lp-tc-name">Miguel Castro</div><div class="lp-tc-biz">The Razor Club — GDL</div></div></div></div>
+      <div class="lp-tc"><div class="lp-tc-stars">★★★★★</div><div class="lp-tc-text">"Con 3 sucursales antes era un caos. Ahora veo todo en un dashboard. Los reportes me mostraron que el Tinte es mi servicio más rentable."</div><div class="lp-tc-author"><div class="lp-tc-av" style="background:#3b6d11;">AL</div><div><div class="lp-tc-name">Andrés López</div><div class="lp-tc-biz">Gentlemen's Cut — MTY</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="lp-faq" class="lp-section">
+    <div style="text-align:center;" class="lp-reveal">
+      <div class="lp-sec-label">FAQ</div>
+      <h2 class="lp-sec-title">Preguntas <em>frecuentes</em></h2>
+    </div>
+    <div class="lp-faq-list lp-reveal">
+      <div class="lp-faq-item open"><div class="lp-faq-q" onclick="lpToggleFaq(this)"><span>¿Qué incluye el setup?</span><span class="lp-faq-arrow">▾</span></div><div class="lp-faq-a">El setup incluye la configuración completa a la medida: logo, colores, servicios, precios, horarios, alta del número de WhatsApp Business y capacitación. El proceso toma aproximadamente <strong>7 días hábiles</strong>: configuración de logo, colores, servicios, precios, horarios, alta del número de WhatsApp Business y capacitación completa. El plan Pro incluye además sucursales, comisiones, marketing automation y onboarding extendido.</div></div>
+      <div class="lp-faq-item"><div class="lp-faq-q" onclick="lpToggleFaq(this)"><span>¿Puedo usar mi número de WhatsApp actual?</span><span class="lp-faq-arrow">▾</span></div><div class="lp-faq-a">Sí. En ambos planes conectamos tu número actual de WhatsApp Business API. Todo incluido en el setup.</div></div>
+      <div class="lp-faq-item"><div class="lp-faq-q" onclick="lpToggleFaq(this)"><span>¿Cómo funciona el dominio propio?</span><span class="lp-faq-arrow">▾</span></div><div class="lp-faq-a">El dominio propio está incluido el primer año dentro del setup. A partir del segundo año, la renovación es de $450 MXN anuales gestionada por nuestro equipo. No tienes que hacer nada.</div></div>
+      <div class="lp-faq-item"><div class="lp-faq-q" onclick="lpToggleFaq(this)"><span>¿Qué pasa si cancelo?</span><span class="lp-faq-arrow">▾</span></div><div class="lp-faq-a">Existe un <strong>compromiso mínimo de permanencia de 3 meses</strong> para proteger la inversión de configuración y los descuentos de lanzamiento otorgados.<br><br>Los primeros 3 meses tienen un precio especial: <strong>Mes 1 gratis</strong> y <strong>Mes 2 al 50%</strong>. Si cancelas antes de completar el Mes 3, se aplica un cargo de rescisión que incluye: la recuperación del descuento otorgado en el Mes 2 (el 50% restante) más la mensualidad del Mes 3 por incumplimiento de permanencia.<br><br><strong>Ejemplo Plan Estándar:</strong> si cancelas en el Mes 2, el cargo es de $299.50 (descuento Mes 2) + $599 (Mes 3) = <strong>$898.50 MXN</strong>.<br><strong>Ejemplo Plan Pro:</strong> si cancelas en el Mes 2, el cargo es de $599.50 + $1,199 = <strong>$1,798.50 MXN</strong>.<br><br>A partir del Mes 4 puedes cancelar en cualquier momento sin ningún cargo adicional. Tus datos permanecen disponibles durante 30 días después de la cancelación. El setup es un pago único no reembolsable.</div></div>
+      <div class="lp-faq-item"><div class="lp-faq-q" onclick="lpToggleFaq(this)"><span>¿Funciona para varios barberos o sucursales?</span><span class="lp-faq-arrow">▾</span></div><div class="lp-faq-a">El plan Estándar es para 1 barbero y 1 sucursal. El plan Pro soporta hasta 5 barberos con agendas independientes y hasta 3 sucursales en un solo dashboard.</div></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="lp-cta" class="lp-section">
+    <div class="lp-cta-glow"></div>
+    <div class="lp-sec-label" style="text-align:center;">Empieza ahora</div>
+    <h2 class="lp-cta-title">Tu barbería merece<br><em>el mejor sistema</em></h2>
+    <p class="lp-cta-sub">Setup completo en 7 días. Tu logo, tus colores, tu identidad. Sin contratos anuales.</p>
+    <div class="lp-cta-form">
+      <input class="lp-cta-input" type="tel" id="lp-cta-phone" placeholder="+52 614 000 0000">
+      <button class="lp-btn-primary" onclick="lpCtaSubmit()">Contratar ahora →</button>
+    </div>
+    <p class="lp-cta-note"><span id="lp-cta-msg">Escribe tu número y te contactamos por WhatsApp en menos de 24 horas.</span></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="lp-footer">
+    <div class="lp-footer-grid">
+      <div>
+        <span class="lp-footer-brand">Barber<span>Flow</span></span>
+        <p class="lp-footer-desc">La plataforma omnicanal para barberías premium en México. Completamente a tu medida en aproximadamente 7 días.</p>
+      </div>
+      <div>
+        <div class="lp-footer-col-title">Producto</div>
+        <div class="lp-footer-links">
+          <a onclick="lpScrollTo('#lp-features')">Características</a>
+          <a onclick="lpScrollTo('#lp-precios')">Precios</a>
+          <a onclick="openLogin()">Acceder al sistema</a>
+        </div>
+      </div>
+      <div>
+        <div class="lp-footer-col-title">Empresa</div>
+        <div class="lp-footer-links">
+          <a>Nosotros</a>
+          <a>Blog</a>
+          <a>Casos de éxito</a>
+        </div>
+      </div>
+      <div>
+        <div class="lp-footer-col-title">Soporte</div>
+        <div class="lp-footer-links">
+          <a>Centro de ayuda</a>
+          <a onclick="lpOpenWA()">WhatsApp soporte</a>
+          <a>Términos de uso</a>
+          <a>Privacidad</a>
+        </div>
+      </div>
+    </div>
+    <div class="lp-footer-bottom">
+      <div class="lp-footer-copy">© 2026 BarberFlow. Todos los derechos reservados. Hecho con ♥ en México.</div>
+      <div style="display:flex;gap:8px;">
+        <span class="lp-fbadge">SSL Seguro</span>
+        <span class="lp-fbadge">GDPR</span>
+        <span class="lp-fbadge">MX Hosting</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /#lp-page -->
+
+<!-- ════════════════════════════════
+     APP SYSTEM (the full SaaS)
+════════════════════════════════ -->
+<div id="app-page">
+  <!-- Back to landing button shown on auth screen -->
+  <div id="back-to-landing" style="display:none;position:fixed;top:16px;left:16px;z-index:2000;">
+    <button onclick="showLanding()" style="background:rgba(14,13,11,.85);border:1px solid rgba(197,160,89,.25);color:#c5a059;font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 14px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);">
+      ← Volver al inicio
+    </button>
+  </div>
+  <div id="root" style="position:relative;">
+  <!-- LANDING (handled by marketing page) -->
+  <div class="scr" id="scr-landing">
+    <div class="land-lines"></div>
+    <div class="land-inner">
+      <div class="land-logo">Barber<span>Flow</span></div>
+      <div class="land-tagline">Plataforma Omnicanal Premium</div>
+      <div class="land-main">
+        <div class="role-card gold-card" onclick="goAuth('barber')">
+          <div class="rc-icon" style="background:var(--goldfaint);border:1px solid var(--goldborder);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c5a059" stroke-width="1.8" width="20" height="20"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3h-4l-2 4h8l-2-4z"/><circle cx="12" cy="14" r="2"/></svg>
+          </div>
+          <div class="rc-title" style="color:var(--goldl);">Soy Barbero</div>
+          <div class="rc-sub">Dashboard de citas, clientes, agenda semanal e ingresos.</div>
+          <div class="rc-arrow" style="color:var(--goldd);">→</div>
+        </div>
+        <div class="role-card" onclick="goAuth('client')">
+          <div class="rc-icon" style="background:var(--bluefaint);border:1px solid rgba(74,158,221,.25);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4a9edd" stroke-width="1.8" width="20" height="20"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div class="rc-title" style="color:var(--cream);">Soy Cliente</div>
+          <div class="rc-sub">Agenda tu cita, compra productos y gestiona tu historial.</div>
+          <div class="rc-arrow" style="color:var(--blue);">→</div>
+        </div>
+      </div>
+      <div class="wa-preview-card" onclick="goWA()">
+        <div class="wa-preview-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#52b87a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div>
+          <div class="wa-preview-title">Probar Bot de WhatsApp</div>
+          <div class="wa-preview-sub">Agenda cualquier día de la semana y recibe acceso automático</div>
+        </div>
+        <div style="margin-left:auto;font-size:18px;color:var(--green);opacity:.6;">→</div>
+      </div>
+      <div class="land-hint">Barbero: <span style="color:var(--gold);">6141000001</span> · Cliente: <span style="color:var(--gold);">6141000002</span> · 2 strikes: <span style="color:var(--orange);">6141000004</span> · 3 strikes: <span style="color:var(--red);">6141000005</span></div>
+    </div>
+  </div>
+
+  <!-- WA SCREEN -->
+  <div class="scr" id="scr-wa" style="background:var(--bg);">
+    <div class="wa-demo-wrap">
+      <div class="wa-demo-header">
+        <button class="wa-back-btn" onclick="goLanding()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Volver</button>
+        <div class="wa-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#52b87a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div><div style="font-size:13px;font-weight:600;">Bot BarberFlow</div><div style="font-size:9px;color:var(--green);">● en línea</div></div>
+      </div>
+      <div class="wa-msgs-area" id="wa-msgs"></div>
+      <div class="wa-input-row"><input class="wa-inp" id="wa-inp" placeholder="Escribe como si fueras el cliente..." onkeydown="if(event.key==='Enter')sendWA()"><button class="wa-send-btn" onclick="sendWA()">&#9654;</button></div>
+    </div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="scr" id="scr-auth" style="background:var(--bg);">
+    <div class="auth-box">
+      <div class="auth-back" onclick="goLanding()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Volver</div>
+      <div id="auth-step-phone" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="auth-title" id="auth-title">Acceder a BarberFlow</div>
+        <div class="auth-sub" id="auth-sub">Ingresa tu número para recibir un código</div>
+        <div><div class="field-label">Número de teléfono</div><div style="display:flex;gap:8px;"><input class="inp" style="width:60px;" value="+52" readonly><input class="inp" id="auth-phone" placeholder="614 000 0000" maxlength="12" oninput="phoneInput(this)" style="flex:1;"></div></div>
+        <div id="auth-phone-err" class="hint-red" style="display:none;"></div>
+        <button class="btn-gold" id="auth-send-btn" onclick="sendOTP()" disabled>Enviar código</button>
+
+      </div>
+      <div id="auth-step-otp" style="display:none;flex-direction:column;gap:14px;">
+        <div class="auth-title" style="font-size:18px;">Verifica tu número</div>
+        <div class="hint-green" id="otp-hint-box"></div>
+        <div><div class="field-label">Código de 4 dígitos</div><div style="display:flex;gap:8px;"><input class="otp-inp" id="o0" maxlength="1" oninput="otpInput(0)"><input class="otp-inp" id="o1" maxlength="1" oninput="otpInput(1)"><input class="otp-inp" id="o2" maxlength="1" oninput="otpInput(2)"><input class="otp-inp" id="o3" maxlength="1" oninput="otpInput(3)"></div></div>
+        <div id="otp-err" class="hint-red" style="display:none;"></div>
+        <button class="btn-gold" onclick="verifyOTP()">Verificar y entrar</button>
+        <button class="btn-ghost" onclick="backToPhone()">Cambiar número</button>
+      </div>
+      <div id="auth-step-name" style="display:none;flex-direction:column;gap:14px;">
+        <div class="auth-title" style="font-size:18px;">Completa tu perfil</div>
+        <div><div class="field-label">Nombre completo</div><input class="inp" id="auth-name" placeholder="Ej: Luis Ramírez" oninput="nameInput(this)"></div>
+        <button class="btn-gold" id="create-btn" onclick="createAccount()" disabled>Crear cuenta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="scr" id="scr-app">
+    <div class="app-nav">
+      <div class="nav-logo">Barber<span>Flow</span></div>
+      <div class="nav-tabs" id="nav-tabs"></div>
+      <div class="nav-user">
+        <div class="nav-avatar" id="nav-av"></div>
+        <div><div class="nav-uname" id="nav-uname"></div><div class="nav-urole" id="nav-urole"></div></div>
+        <button class="urgency-btn" id="urg-btn" onclick="openUrgencyModal()" title="Modo emergencia">🚨 Urgencia</button>
+        <button class="logout-btn" onclick="logout()">Salir</button>
+      </div>
+    </div>
+    <div id="urg-banner" class="urg-banner" style="margin:8px 12px 0;"><div class="urg-banner-dot"></div><span>Modo Urgencia activo — Se notificó a todos tus clientes pendientes para reagendar</span><button onclick="cancelUrgency()" style="margin-left:auto;background:transparent;border:1px solid rgba(217,85,85,.3);color:var(--red);font-size:10px;padding:3px 9px;border-radius:5px;cursor:pointer;font-family:inherit;">Cancelar</button></div>
+  <div class="app-body" id="app-body"></div>
+  </div>
+
+  <!-- STRIKE MODAL -->
+  <div class="modal-bg" id="strike-modal" style="display:none;" onclick="closeStrikeModal()">
+    <div class="strike-modal-box" onclick="event.stopPropagation()">
+      <div class="sm-title">⚡ Añadir Strike</div>
+      <div class="sm-sub">Selecciona el cliente al que deseas asignar un strike por cita no atendida o incumplimiento.</div>
+      <div class="sm-client-list" id="sm-client-list"></div>
+      <div class="sm-max-note">Máximo 3 strikes. Con 3 el cliente queda bloqueado y requiere pago anticipado.</div>
+      <button class="sm-close-btn" onclick="closeStrikeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div class="modal-bg" id="qr-modal" style="display:none;" onclick="closeQR()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title" id="qr-title"></div>
+      <div class="modal-sub" id="qr-price"></div>
+      <svg width="110" height="110" viewBox="0 0 110 110" id="qr-svg" style="display:block;margin:0 auto 6px;"></svg>
+      <div class="modal-sub">Presenta en caja para canjear</div>
+      <button class="modal-close" onclick="closeQR()">Cerrar</button>
+    </div>
+  </div>
+</div>
+</div><!-- /#app-page -->
+
+<script>
+/* ════════════════════════════════
+   LANDING PAGE LOGIC
+════════════════════════════════ */
+(function(){
+  'use strict';
+
+  /* ── Scroll nav ── */
+  window.addEventListener('scroll', function(){
+    document.getElementById('lp-nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* ── Scroll helper ── */
+  window.lpScrollTo = function(sel){
+    var el = document.querySelector(sel);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  };
+
+  /* ── Hero counters ── */
+  function easeOut(t){ return t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+  function animCount(id, to, dur, fmt){
+    var el = document.getElementById(id); if(!el) return;
+    var s = performance.now();
+    (function step(now){
+      var p = Math.min((now-s)/dur, 1);
+      el.textContent = fmt(Math.round(to * easeOut(p)));
+      if(p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  setTimeout(function(){
+    // cnt1 es fijo (24/7)
+    animCount('lp-cnt2', 320, 1800, function(v){ return v+'+'; });
+    animCount('lp-cnt3', 150, 1400, function(v){ return v+'+'; });
+  }, 600);
+
+  /* ── Reveal on scroll ── */
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.lp-reveal').forEach(function(el){ obs.observe(el); });
+
+  /* ── FAQ ── */
+  window.lpToggleFaq = function(el){
+    var item = el.closest('.lp-faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.lp-faq-item').forEach(function(i){ i.classList.remove('open'); });
+    if(!isOpen) item.classList.add('open');
+  };
+
+  /* ── CTA form ── */
+  var WA_NUMBER = '525660012374';
+
+  window.lpCtaSubmit = function(){
+    var ph = document.getElementById('lp-cta-phone').value.trim();
+    var msg = document.getElementById('lp-cta-msg');
+    if(!ph || ph.replace(/\D/g,'').length < 10){
+      msg.textContent = '⚠️ Ingresa un número válido de 10 dígitos.';
+      msg.style.color = '#d95555'; return;
+    }
+    msg.textContent = '✅ Redirigiendo a WhatsApp...';
+    msg.style.color = '#52b87a';
+    var texto = encodeURIComponent('Hola, me interesa contratar BarberFlow para mi barbería. Mi número es: ' + ph);
+    setTimeout(function(){
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + texto, '_blank');
+      document.getElementById('lp-cta-phone').value = '';
+      msg.textContent = 'Escribe tu número y te contactamos por WhatsApp en menos de 24 horas.';
+      msg.style.color = '';
+    }, 800);
+  };
+
+  window.lpOpenWA = function(plan){
+    var texto = plan
+      ? encodeURIComponent('Hola, quiero contratar el plan ' + plan + ' de BarberFlow para mi barbería.')
+      : encodeURIComponent('Hola, me interesa contratar BarberFlow para mi barbería.');
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + texto, '_blank');
+  };
+
+  /* ── Promo codes ── */
+  var PROMO_CODES = {'BARBER2026': '20% descuento en setup', 'LAUNCH50': '$500 MXN descuento en setup'};
+  window.activatePromo = function(title, desc){
+    document.getElementById('lp-promo').classList.add('active');
+    if(title) document.querySelector('.lp-promo-title').textContent = '🎉 '+title;
+    if(desc) document.getElementById('lp-promo-desc').textContent = desc;
+  };
+  window.applyPromoCode = function(){
+    var code = document.getElementById('lp-promo-code').value.trim().toUpperCase();
+    var msg = document.getElementById('lp-promo-msg');
+    if(PROMO_CODES[code]){
+      msg.textContent = '✅ '+PROMO_CODES[code]+'. Se aplica al contratar.';
+      msg.style.color = '#52b87a';
+    } else {
+      msg.textContent = '❌ Código no válido.';
+      msg.style.color = '#d95555';
+    }
+  };
+
+  /* ── Switch between landing and app ── */
+  window.openLogin = function(){
+    document.getElementById('lp-page').style.display = 'none';
+    document.getElementById('app-page').style.display = 'block';
+    document.getElementById('back-to-landing').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    // Show auth screen directly
+    if(typeof goAuth === 'function') goAuth('');
+  };
+
+  window.showLanding = function(){
+    document.getElementById('lp-page').style.display = 'block';
+    document.getElementById('app-page').style.display = 'none';
+    document.getElementById('back-to-landing').style.display = 'none';
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+    // Reset app to landing state
+    if(typeof goLanding === 'function') goLanding();
+  };
+
+})();
+
+/* ════════════════════════════════
+   SYSTEM APP LOGIC (original, patched)
+════════════════════════════════ */
+// ── TIEMPO Y FECHAS ──
+const ALL_HOURS=[];
+for(let h=9;h<=20;h++)for(let m=0;m<60;m+=15){if(h===20&&m>45)break;ALL_HOURS.push(`${h}:${m===0?'00':m}`);}
+const BOT_HOURS=[];
+for(let h=9;h<=20;h++)for(let m=0;m<60;m+=30){if(h===20&&m>0)break;BOT_HOURS.push(`${h}:${m===0?'00':m}`);}
+const SVCS=[{n:'Corte Clásico',p:280},{n:'Barba',p:180},{n:'Corte + Barba',p:420},{n:'Tinte',p:350},{n:'Diseño',p:200}];
+const PRODS=[{n:'Pomada Mate Premium',p:320,i:'🪮'},{n:'Aceite de Barba Gold',p:280,i:'✨'},{n:'Kit Grooming Pro',p:650,i:'🧴'},{n:'Navaja Clásica',p:480,i:'🪒'}];
+const DAY_SHORT=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const DAY_FULL=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MON=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayLbl(d){return DAY_SHORT[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];}
+function dayFull(d){return DAY_FULL[d.getDay()]+', '+d.getDate()+' de '+MON[d.getMonth()];}
+function isTodayDt(d){return dk(d)===dk(TODAY);}
+function dateFromKey(k){const[y,m,dd]=k.split('-').map(Number);return new Date(y,m-1,dd);}
+function getWeekDays(){const a=[];for(let i=0;i<7;i++){const d=new Date(TODAY);d.setDate(TODAY.getDate()+i);a.push(d);}return a;}
+function genPhone10(){return '614'+String(Math.floor(1000000+Math.random()*9000000));}
+function fmtPhone(p){return p.slice(0,3)+' '+p.slice(3,6)+' '+p.slice(6,10);}
+
+let DB={
+  users:[
+    {phone:'6141000001',name:'Jorge Ruiz',role:'barber',strikes:0,plan_type:'estandar',month_active:2},
+    {phone:'6141000002',name:'Marco A.',role:'client',strikes:0},
+    {phone:'6141000003',name:'Diego R.',role:'client',strikes:1},
+    {phone:'6141000004',name:'Luis P.',role:'client',strikes:2},
+    {phone:'6141000005',name:'Carlos M.',role:'client',strikes:3},
+  ],
+  appointments:[
+    {dateKey:dk(TODAY),slot:'10:00',client:'Marco A.',clientPhone:'6141000002',phone:'6141000002',service:'Corte + Barba',channel:'web'},
+    {dateKey:dk(TODAY),slot:'11:30',client:'Diego R.',clientPhone:'6141000003',phone:'6141000003',service:'Corte Clásico',channel:'web'},
+    {dateKey:dk(TODAY),slot:'14:00',client:'Luis P.',clientPhone:'6141000004',phone:'6141000004',service:'Barba',channel:'web'},
+    {dateKey:dk(TODAY),slot:'16:00',client:'Ernesto V.',clientPhone:'6141000006',phone:'6141000006',service:'Tinte',channel:'web'},
+    {dateKey:dk(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+1)),slot:'9:30',client:'Marco A.',clientPhone:'6141000002',phone:'6141000002',service:'Diseño',channel:'web'},
+    {dateKey:dk(new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+2)),slot:'11:00',client:'Diego R.',clientPhone:'6141000003',phone:'6141000003',service:'Corte + Barba',channel:'web'},
+  ],
+  pendingPayments:{}
+};
+
+let session={role:'',phone:'',otp:'',regMode:false,curUser:null};
+let selSvc='',selSlot='',selDateKey='';
+let agendaDate=new Date(TODAY);
+let agendaViewMode='list'; // 'list' | 'grid' | 'calendar'
+let weekPickerOpen=false;
+let waState='idle',waUser='',waPhone10='',waPhoneFmt='',waSvc='',waDateKey='';
+
+function takenForDay(d){return new Set(DB.appointments.filter(a=>a.dateKey===dk(d)).map(a=>a.slot));}
+function calcIncome(){return DB.appointments.reduce((s,a)=>{const sv=SVCS.find(x=>x.n===a.service);return s+(sv?sv.p:0);},0);}
+function apptCountForDay(d){return DB.appointments.filter(a=>a.dateKey===dk(d)).length;}
+
+function show(id){['scr-landing','scr-auth','scr-app','scr-wa'].forEach(s=>document.getElementById(s).classList.remove('on'));document.getElementById(id).classList.add('on');}
+function goLanding(){show('scr-landing');}
+function goWA(){show('scr-wa');startWA();}
+
+// ── AUTH ──
+function goAuth(role){
+  // role param kept for WA portal compat but ignored for login
+  session.role='';session.regMode=false;
+  document.getElementById('auth-title').textContent='Acceder a BarberFlow';
+  document.getElementById('auth-sub').textContent='Ingresa tu número de teléfono';
+  document.getElementById('auth-phone').value='';document.getElementById('auth-send-btn').disabled=true;
+  document.getElementById('auth-phone-err').style.display='none';
+  document.getElementById('auth-step-phone').style.display='flex';
+  document.getElementById('auth-step-otp').style.display='none';
+  document.getElementById('auth-step-name').style.display='none';
+  show('scr-auth');
+}
+function toggleAuthMode(){session.regMode=!session.regMode;document.getElementById('auth-title').textContent=session.regMode?'Crear Cuenta':'Acceso Cliente';document.getElementById('auth-mode-hint').innerHTML=session.regMode?'¿Ya tienes cuenta? <span onclick="toggleAuthMode()">Iniciar sesión</span>':'¿No tienes cuenta? <span onclick="toggleAuthMode()">Regístrate aquí</span>';}
+function phoneInput(el){const v=el.value.replace(/\D/g,'');el.value=v;document.getElementById('auth-send-btn').disabled=v.length<10;}
+function sendOTP(){
+  const raw=document.getElementById('auth-phone').value.replace(/\D/g,'');
+  const phone=raw.replace(/^52/,'');
+  const ex=DB.users.find(u=>u.phone===phone);
+  document.getElementById('auth-phone-err').style.display='none';
+  if(!ex){document.getElementById('auth-phone-err').textContent='Número no encontrado. Verifica e intenta de nuevo.';document.getElementById('auth-phone-err').style.display='block';return;}
+  // Auto-detect role from DB — no need to select barbero/cliente
+  session.role=ex.role;session.regMode=false;
+  session.phone=phone;session.otp=String(Math.floor(1000+Math.random()*9000));
+  document.getElementById('otp-hint-box').textContent='Código enviado a +52 '+phone+' — Código demo: '+session.otp;
+  ['o0','o1','o2','o3'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('otp-err').style.display='none';
+  document.getElementById('auth-step-phone').style.display='none';
+  document.getElementById('auth-step-otp').style.display='flex';
+  setTimeout(()=>document.getElementById('o0').focus(),80);
+}
+function otpInput(idx){const v=document.getElementById('o'+idx).value.replace(/\D/g,'');document.getElementById('o'+idx).value=v;if(v&&idx<3)setTimeout(()=>document.getElementById('o'+(idx+1)).focus(),10);}
+function backToPhone(){document.getElementById('auth-step-otp').style.display='none';document.getElementById('auth-step-phone').style.display='flex';}
+function verifyOTP(){const e=['o0','o1','o2','o3'].map(id=>document.getElementById(id).value).join('');if(e!==session.otp){document.getElementById('otp-err').textContent='Código incorrecto.';document.getElementById('otp-err').style.display='block';return;}document.getElementById('otp-err').style.display='none';if(session.regMode){document.getElementById('auth-step-otp').style.display='none';document.getElementById('auth-step-name').style.display='flex';document.getElementById('create-btn').disabled=true;setTimeout(()=>document.getElementById('auth-name').focus(),80);}else{loginAs(DB.users.find(u=>u.phone===session.phone));}}
+function nameInput(el){document.getElementById('create-btn').disabled=el.value.trim().length<2;}
+function createAccount(){const name=document.getElementById('auth-name').value.trim();const u={phone:session.phone,name,role:session.role,strikes:0};DB.users.push(u);loginAs(u);}
+function loginAs(u){session.curUser=u;document.getElementById('nav-av').textContent=u.name.charAt(0).toUpperCase();document.getElementById('nav-uname').textContent=u.name;document.getElementById('nav-urole').textContent=u.role==='barber'?'Barbero':'Cliente · '+u.strikes+' strikes';buildApp(u.role);show('scr-app');}
+
+/* ── CHURN / MI PLAN ─────────────────────────────────────────────── */
+const PLAN_CFG={
+  estandar:{name:'Estándar',monthly:599, month2_disc:299.50,setup:4999,
+    feats:['Bot WhatsApp 24/7','Agenda omnicanal','Sistema de Strikes','E-Commerce + QR','Sitio web personalizado','Reportes e ingresos']},
+  pro:     {name:'Pro',      monthly:1199,month2_disc:599.50,setup:8999,
+    feats:['Hasta 5 barberos','Hasta 3 sucursales','Todo el plan Estándar','Campañas WA masivas','Comisiones por barbero','Reseña Google automática']},
+};
+// Mes activo del usuario actual (en producción viene del backend)
+function getUserPlanData(){
+  const u=session.curUser;
+  return {
+    plan_type: u&&u.plan_type ? u.plan_type : 'estandar',
+    month_active: u&&u.month_active ? u.month_active : 2,
+  };
+}
+function calculateSettlement(plan_type,month){
+  const p=PLAN_CFG[plan_type];
+  if(!p) return null;
+  const COMMIT=3;
+  if(month>=COMMIT) return {has_penalty:false,months_remaining:0,penalty_total:0,breakdown:[],plan_name:p.name};
+  const months_remaining=COMMIT-month;
+  const breakdown=[];let total=0;
+  if(month>=2){breakdown.push({concept:'Recuperación descuento Mes 2 (50%)',amount:p.month2_disc});total+=p.month2_disc;}
+  breakdown.push({concept:'Mensualidad Mes 3 — cláusula de permanencia',amount:p.monthly});total+=p.monthly;
+  return {has_penalty:true,months_remaining,penalty_total:total,breakdown,plan_name:p.name};
+}
+function renderMiPlan(){
+  const el=document.getElementById('bv-miplan');if(!el)return;
+  const {plan_type,month_active}=getUserPlanData();
+  const p=PLAN_CFG[plan_type]||PLAN_CFG.estandar;
+  const s=calculateSettlement(plan_type,month_active);
+  const pct=Math.min(100,Math.round((month_active/3)*100));
+  const featIcons=['🤖','📅','⚡','🛍️','🌐','📊','👥','🏪','💸','📣','⭐','🔄'];
+  const featsHtml=p.feats.map((f,i)=>`
+    <div class="pf-item">
+      <div class="pf-ico pf-ok">${featIcons[i]||'✓'}</div>${f}
+    </div>`).join('');
+  const penaltyHtml=s.has_penalty?`
+    <div class="commitment-box">
+      <div class="cb-title">⚠️ Compromiso de permanencia</div>
+      <div class="cb-row"><span class="cb-lbl">Meses completados</span><span class="cb-val">${month_active} de 3</span></div>
+      <div class="cb-row"><span class="cb-lbl">Meses restantes</span><span class="cb-val red">${s.months_remaining} mes(es)</span></div>
+      ${s.breakdown.map(b=>`<div class="cb-row"><span class="cb-lbl">· ${b.concept}</span><span class="cb-val red">$${b.amount.toFixed(2)}</span></div>`).join('')}
+      <div class="cb-row" style="margin-top:6px;font-weight:700;"><span class="cb-lbl">Cargo de rescisión hoy</span><span class="cb-val red">$${s.penalty_total.toFixed(2)} MXN</span></div>
+    </div>`:
+    `<div class="commitment-box" style="border-color:rgba(82,184,122,.25);background:rgba(82,184,122,.06);">
+      <div class="cb-title" style="color:var(--green);">✅ Compromiso cumplido</div>
+      <div class="cb-row"><span class="cb-lbl">Estado</span><span class="cb-val green">Puedes cancelar sin cargo</span></div>
+    </div>`;
+  el.innerHTML=`
+    <div class="plan-page">
+      <div class="plan-header">
+        <div class="plan-badge">⭐ Plan activo</div>
+        <div class="plan-name-big">${p.name}</div>
+        <div class="plan-price-row">
+          <span class="plan-price-num">$${p.monthly.toLocaleString()}</span>
+          <span class="plan-price-sub">/mes · Setup $${p.setup.toLocaleString()} MXN</span>
+        </div>
+        <div class="plan-setup-badge">🌐 Dominio propio incluido 1er año · Renovación $450 MXN/año</div>
+        <div class="plan-months-bar" style="margin-top:14px;">
+          <div class="plan-months-fill" style="width:${pct}%"></div>
+        </div>
+        <div class="plan-months-lbl">
+          <span>Mes ${month_active} de 3 de permanencia</span>
+          <span>${pct}% completado</span>
+        </div>
+      </div>
+      <div class="plan-feats-grid">${featsHtml}</div>
+      ${penaltyHtml}
+      <div class="cancel-section">
+        <p class="cancel-hint">
+          Si deseas cancelar tu suscripción, se verificará el estado de tu compromiso de permanencia
+          y se calculará el monto de rescisión correspondiente antes de confirmar.
+        </p>
+        <button class="btn-cancel-sub" onclick="openChurnModal()">
+          Cancelar suscripción
+        </button>
+      </div>
+    </div>`;
+}
+
+/* ── CHURN MODAL ── */
+function openChurnModal(){
+  const {plan_type,month_active}=getUserPlanData();
+  const s=calculateSettlement(plan_type,month_active);
+  const fmt=n=>'$'+n.toFixed(2)+' MXN';
+  const mo=document.getElementById('churn-modal');
+  mo.querySelector('#cm-months-msg').innerHTML=s.has_penalty
+    ?`Te faltan <b>${s.months_remaining} mes(es)</b> para cumplir tu compromiso de permanencia.`
+    :'Ya cumpliste tu compromiso. Puedes cancelar sin ningún cargo adicional.';
+  const wb=mo.querySelector('#cm-penalty-box');
+  if(s.has_penalty){
+    wb.style.display='block';
+    mo.querySelector('#cm-penalty-items').innerHTML=s.breakdown.map(b=>
+      `<div class="cm-item"><span class="cm-item-lbl">${b.concept}</span><span>$${b.amount.toFixed(2)}</span></div>`
+    ).join('');
+    mo.querySelector('#cm-penalty-total').textContent=fmt(s.penalty_total);
+    mo.querySelector('#cm-confirm-btn').textContent=`Cancelar y aceptar cargo de ${fmt(s.penalty_total)}`;
+  } else {
+    wb.style.display='none';
+    mo.querySelector('#cm-confirm-btn').textContent='Confirmar cancelación sin cargo';
+  }
+  mo.classList.add('open');
+}
+function closeChurnModal(){document.getElementById('churn-modal').classList.remove('open');}
+function confirmChurn(){
+  const {plan_type,month_active}=getUserPlanData();
+  const s=calculateSettlement(plan_type,month_active);
+  // En producción: ejecutar cobro + webhook WA
+  sendChurnNotification(s);
+  closeChurnModal();
+  logout();
+}
+function sendChurnNotification(s){
+  const u=session.curUser||{name:'Cliente',phone:'N/A'};
+  const now=new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
+  const msg=`🔔 *CANCELACIÓN — BarberFlow*\n👤 ${u.name} | 📱 ${u.phone}\n📋 Plan: ${s.plan_name}\n💰 Cargo rescisión: $${s.penalty_total.toFixed(2)} MXN\n🕐 ${now}`;
+  // En producción: POST a tu backend → WA Business API al 525660012374
+  console.log('Webhook WA admin:', msg);
+}
+
+
+/* ── MODO URGENCIA ──────────────────────────────────────────────────── */
+var urgencyActive = false;
+
+function getTodayPendingAppointments() {
+  var todayKey = dk(TODAY);
+  var now = new Date();
+  var currentMinutes = now.getHours() * 60 + now.getMinutes();
+  return DB.appointments.filter(function(a) {
+    // dateKey is the correct field — fallback to a.date for compatibility
+    var apptKey = a.dateKey || a.date || '';
+    if (apptKey !== todayKey) return false;
+    if (a.status === 'cancelled') return false;
+    // slot is the correct field — fallback to a.time
+    var slotStr = a.slot || a.time || '';
+    if (!slotStr) return false;
+    var parts = slotStr.split(':');
+    var slotMinutes = parseInt(parts[0]) * 60 + parseInt(parts[1] || 0);
+    return slotMinutes > currentMinutes;
+  });
+}
+
+function isToday(dateStr) {
+  return dateStr === dk(TODAY);
+}
+
+function buildUrgencyMessage(clientName, apptTime, barberName) {
+  return '🚨 *Aviso importante de ' + barberName + '*\n\n' +
+         'Hola ' + clientName + ', lamentablemente tuve que salir de urgencia ' +
+         'y no podré atenderte a las ' + apptTime + ' de hoy.\n\n' +
+         'Por favor entra a tu portal para reagendar tu cita en el horario ' +
+         'que mejor te acomode. Tu cita queda reservada con prioridad.\n\n' +
+         'Disculpa el inconveniente. ¡Nos vemos pronto! 🙏';
+}
+
+function openUrgencyModal() {
+  var pending = getTodayPendingAppointments();
+  var barberName = (session.curUser && session.curUser.name) ? session.curUser.name : 'Tu barbero';
+
+  // Build citas list
+  var listEl = document.getElementById('urg-citas-list');
+  listEl.innerHTML = '';
+
+  if (pending.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center;padding:14px;font-size:12px;color:var(--creamsm);">No tienes citas pendientes para hoy ✓</div>';
+    document.getElementById('urg-msg-preview').textContent = 'Sin citas pendientes.';
+    document.getElementById('urg-overlay').classList.add('open');
+    return;
+  }
+
+  pending.forEach(function(a) {
+    var client = DB.users.find(function(u) { return u.phone === a.clientPhone; });
+    var clientName = client ? client.name : 'Cliente';
+    var row = document.createElement('div');
+    row.className = 'urg-cita-row';
+    row.innerHTML =
+      '<div class="urg-cita-time">' + (a.slot||a.time) + '</div>' +
+      '<div style="flex:1;">' +
+        '<div class="urg-cita-name">' + clientName + '</div>' +
+        '<div class="urg-cita-svc">' + a.service + '</div>' +
+      '</div>' +
+      '<div class="urg-cita-status">Será notificado</div>';
+    listEl.appendChild(row);
+  });
+
+  // Preview message (using first client as example)
+  var firstClient = DB.users.find(function(u) { return u.phone === pending[0].clientPhone; });
+  var firstName = firstClient ? firstClient.name.split(' ')[0] : 'Cliente';
+  var msg = buildUrgencyMessage(firstName, pending[0].time, barberName);
+
+  var preview = document.getElementById('urg-msg-preview');
+  preview.innerHTML = msg
+    .replace(/\*(.*?)\*/g, '<b>$1</b>')
+    .replace(/\n/g, '<br>');
+
+  document.getElementById('urg-overlay').classList.add('open');
+}
+
+function closeUrgencyModal() {
+  document.getElementById('urg-overlay').classList.remove('open');
+}
+
+function confirmUrgency() {
+  var pending = getTodayPendingAppointments();
+  var barberName = (session.curUser && session.curUser.name) ? session.curUser.name : 'Tu barbero';
+
+  // In production: call backend to send WA messages to each client
+  // For demo: log each message
+  pending.forEach(function(a) {
+    var client = DB.users.find(function(u) { return u.phone === a.clientPhone; });
+    var clientName = client ? client.name.split(' ')[0] : 'Cliente';
+    var msg = buildUrgencyMessage(clientName, (a.slot||a.time), barberName);
+    console.log('WA enviado a ' + (client ? client.phone : 'N/A') + ':\n' + msg);
+    // Mark as pending reschedule
+    a.status = 'urgency_reschedule';
+  });
+
+  // Activate urgency mode UI
+  urgencyActive = true;
+  var btn = document.getElementById('urg-btn');
+  if (btn) { btn.classList.add('active'); btn.textContent = '🚨 Urgencia activa'; }
+  var banner = document.getElementById('urg-banner');
+  if (banner) banner.classList.add('show');
+
+  closeUrgencyModal();
+  refreshBarber();
+
+  // Show confirmation
+  setTimeout(function() {
+    alert('✅ ' + pending.length + ' cliente(s) notificados por WhatsApp. Puedes retirarte.');
+  }, 300);
+}
+
+function cancelUrgency() {
+  urgencyActive = false;
+  var btn = document.getElementById('urg-btn');
+  if (btn) { btn.classList.remove('active'); btn.innerHTML = '🚨 Urgencia'; }
+  var banner = document.getElementById('urg-banner');
+  if (banner) banner.classList.remove('show');
+  refreshBarber();
+}
+
+
+/* ── BARBER QUICK BOOK ──────────────────────────────────────────────── */
+var bbk = {
+  client: null,      // { name, phone } or null for walk-in
+  svc: null,         // service name
+  svcPrice: 0,
+  dateKey: null,
+  slot: null,
+  channel: 'presencial',
+  isWalkin: false,
+};
+
+function openBarberBook() {
+  bbkReset();
+  // Build service grid
+  var sg = document.getElementById('bbk-svc-grid');
+  sg.innerHTML = SVCS.map(function(s) {
+    return '<div class="bbk-svc" onclick="bbkSelectSvc(\'' + s.n + '\',' + s.p + ',this)">' +
+           '<div class="bbk-svc-name">' + s.n + '</div>' +
+           '<div class="bbk-svc-price">$' + s.p + '</div></div>';
+  }).join('');
+  // Build day grid (today + next 13 days)
+  var dg = document.getElementById('bbk-day-grid');
+  dg.innerHTML = '';
+  for (var i = 0; i < 14; i++) {
+    var d = new Date(TODAY);
+    d.setDate(d.getDate() + i);
+    var dkey = dk(d);
+    var label = i === 0 ? 'Hoy' : DAY_SHORT[d.getDay()] + ' ' + d.getDate();
+    (function(dk2, lbl) {
+      var btn = document.createElement('button');
+      btn.className = 'bbk-day' + (i === 0 ? ' sel' : '');
+      btn.textContent = lbl;
+      btn.onclick = function() {
+        document.querySelectorAll('#bbk-day-grid .bbk-day').forEach(function(b) { b.classList.remove('sel'); });
+        btn.classList.add('sel');
+        bbk.dateKey = dk2;
+        bbk.slot = null; // reset slot when date changes
+        bbkRenderSlots();
+      };
+      dg.appendChild(btn);
+    })(dkey, label);
+  }
+  bbk.dateKey = dk(TODAY);
+  document.getElementById('bbk-overlay').classList.add('open');
+}
+
+function closeBarberBook() {
+  document.getElementById('bbk-overlay').classList.remove('open');
+}
+
+function bbkReset() {
+  bbk = { client:null, svc:null, svcPrice:0, dateKey:dk(TODAY), slot:null, channel:'presencial', isWalkin:false };
+  document.getElementById('bbk-client-inp').value = '';
+  document.getElementById('bbk-suggestions').style.display = 'none';
+  document.getElementById('bbk-client-selected').style.display = 'none';
+  document.getElementById('bbk-summary-wrap').style.display = 'none';
+  // Reset walkin form
+  var wf = document.getElementById('bbk-walkin-form');
+  if (wf) wf.style.display = 'none';
+  var wa = document.getElementById('bbk-walkin-arrow');
+  if (wa) wa.style.transform = 'rotate(0deg)';
+  var wt = document.getElementById('bbk-walkin-toggle');
+  if (wt) wt.style.borderRadius = '8px';
+  var wn = document.getElementById('bbk-walkin-name');
+  if (wn) wn.value = '';
+  var wp = document.getElementById('bbk-walkin-phone');
+  if (wp) wp.value = '';
+  ['bbk-step2','bbk-step3','bbk-step4','bbk-step5'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) { el.style.opacity = '.4'; el.style.pointerEvents = 'none'; }
+  });
+  ['bbk-sn1','bbk-sn2','bbk-sn3','bbk-sn4','bbk-sn5'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('done');
+  });
+  // Reset channel to presencial
+  document.querySelectorAll('.bbk-ch').forEach(function(c) { c.classList.remove('sel'); });
+  var pc = document.getElementById('bbk-ch-presencial');
+  if (pc) pc.classList.add('sel');
+}
+
+function bbkUnlock(stepId, snId) {
+  var el = document.getElementById(stepId);
+  if (el) { el.style.opacity = '1'; el.style.pointerEvents = 'all'; }
+  var sn = document.getElementById(snId);
+  if (sn) sn.classList.add('done');
+}
+
+function bbkSearchClient(q) {
+  var sug = document.getElementById('bbk-suggestions');
+  q = q.trim().toLowerCase();
+  if (q.length < 2) { sug.style.display = 'none'; return; }
+  var matches = DB.users.filter(function(u) {
+    return u.role === 'client' &&
+      (u.name.toLowerCase().includes(q) || u.phone.includes(q));
+  }).slice(0, 6);
+  if (matches.length === 0) { sug.style.display = 'none'; return; }
+  sug.innerHTML = matches.map(function(u) {
+    var strikes = u.strikes || 0;
+    var badge = strikes >= 3
+      ? '<span class="bbk-sug-badge" style="background:rgba(217,85,85,.1);color:var(--red);border:1px solid rgba(217,85,85,.25);">🔒 Bloqueado</span>'
+      : strikes > 0
+        ? '<span class="bbk-sug-badge" style="background:rgba(232,135,58,.1);color:var(--orange);border:1px solid rgba(232,135,58,.25);">⚡ ' + strikes + ' strike(s)</span>'
+        : '<span class="bbk-sug-badge" style="background:rgba(82,184,122,.08);color:var(--green);border:1px solid rgba(82,184,122,.2);">✓ Activo</span>';
+    return '<div class="bbk-sug-item" onclick="bbkSelectClient(\'' +
+      u.name.replace(/'/g,"\\'") + '\',\'' + u.phone + '\',this)">' +
+      '<div><div class="bbk-sug-name">' + u.name + '</div>' +
+      '<div class="bbk-sug-phone">+52 ' + u.phone + '</div></div>' + badge + '</div>';
+  }).join('');
+  sug.style.display = 'block';
+}
+
+function bbkSelectClient(name, phone, el) {
+  bbk.client = { name: name, phone: phone };
+  bbk.isWalkin = false;
+  document.getElementById('bbk-client-inp').value = '';
+  document.getElementById('bbk-suggestions').style.display = 'none';
+  var sel = document.getElementById('bbk-client-selected');
+  sel.style.display = 'flex';
+  document.getElementById('bbk-sel-name').textContent = name;
+  document.getElementById('bbk-sel-phone').textContent = '+52 ' + phone;
+  document.getElementById('bbk-sn1').classList.add('done');
+  bbkUnlock('bbk-step2', 'bbk-sn1');
+}
+
+function bbkToggleWalkin() {
+  var form = document.getElementById('bbk-walkin-form');
+  var arrow = document.getElementById('bbk-walkin-arrow');
+  var toggle = document.getElementById('bbk-walkin-toggle');
+  var isOpen = form.style.display === 'flex';
+  if (isOpen) {
+    form.style.display = 'none';
+    arrow.style.transform = 'rotate(0deg)';
+    toggle.style.borderRadius = '8px';
+  } else {
+    form.style.display = 'flex';
+    arrow.style.transform = 'rotate(180deg)';
+    toggle.style.borderBottomLeftRadius = '0';
+    toggle.style.borderBottomRightRadius = '0';
+    setTimeout(function() { document.getElementById('bbk-walkin-name').focus(); }, 100);
+  }
+}
+
+function bbkConfirmWalkin() {
+  var nameInp = document.getElementById('bbk-walkin-name');
+  var phoneInp = document.getElementById('bbk-walkin-phone');
+  var name = nameInp.value.trim();
+  var phone = phoneInp.value.trim();
+
+  if (!name) {
+    nameInp.style.borderColor = 'var(--red)';
+    nameInp.placeholder = 'El nombre es obligatorio';
+    setTimeout(function() {
+      nameInp.style.borderColor = '';
+      nameInp.placeholder = 'Ej. Carlos Mendoza';
+    }, 2000);
+    return;
+  }
+
+  // Generate phone if not provided
+  var finalPhone = phone.length === 10
+    ? phone
+    : '614' + Math.floor(1000000 + Math.random() * 9000000);
+
+  // Register as new client in DB if phone provided or auto-generated
+  var existing = DB.users.find(function(u) { return u.phone === finalPhone; });
+  if (!existing) {
+    DB.users.push({
+      phone:    finalPhone,
+      name:     name,
+      role:     'client',
+      strikes:  0,
+      isWalkin: true,
+      walkinDate: dk(TODAY),
+      plan_type: null,
+      month_active: 0,
+    });
+  }
+
+  bbk.client   = { name: name, phone: finalPhone };
+  bbk.isWalkin = true;
+
+  // Hide form
+  document.getElementById('bbk-walkin-form').style.display = 'none';
+  document.getElementById('bbk-walkin-arrow').style.transform = 'rotate(0deg)';
+  document.getElementById('bbk-walkin-toggle').style.borderRadius = '8px';
+
+  // Show selected
+  var sel = document.getElementById('bbk-client-selected');
+  sel.style.display = 'flex';
+  document.getElementById('bbk-sel-name').innerHTML =
+    '🚶 ' + name +
+    (phone.length === 10
+      ? ''
+      : ' <span style="font-size:9px;color:var(--creamsm);font-weight:400;">(tel. auto-asignado)</span>');
+  document.getElementById('bbk-sel-phone').textContent = '+52 ' + finalPhone;
+
+  // Clear inputs for next time
+  nameInp.value = '';
+  phoneInp.value = '';
+
+  document.getElementById('bbk-sn1').classList.add('done');
+  // Unlock step 2
+  var s2 = document.getElementById('bbk-step2');
+  if (s2) { s2.style.opacity = '1'; s2.style.pointerEvents = 'all'; }
+}
+
+function bbkClearClient() {
+  bbk.client = null;
+  document.getElementById('bbk-client-selected').style.display = 'none';
+  document.getElementById('bbk-sn1').classList.remove('done');
+  ['bbk-step2','bbk-step3','bbk-step4','bbk-step5'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) { el.style.opacity = '.4'; el.style.pointerEvents = 'none'; }
+  });
+  document.getElementById('bbk-summary-wrap').style.display = 'none';
+}
+
+function bbkSelectSvc(name, price, el) {
+  bbk.svc = name; bbk.svcPrice = price; bbk.slot = null;
+  document.querySelectorAll('.bbk-svc').forEach(function(c) { c.classList.remove('sel'); });
+  el.classList.add('sel');
+  document.getElementById('bbk-sn2').classList.add('done');
+  bbkUnlock('bbk-step3', 'bbk-sn2');
+  bbkUnlock('bbk-step4', 'bbk-sn3');
+  bbkRenderSlots();
+  bbkUpdateSummary();
+}
+
+function bbkRenderSlots() {
+  if (!bbk.dateKey) return;
+  var taken = DB.appointments
+    .filter(function(a) { return a.dateKey === bbk.dateKey; })
+    .map(function(a) { return a.slot || a.time; });
+
+  // Calculate current time in minutes to block past slots when date is today
+  var isSelectedToday = bbk.dateKey === dk(TODAY);
+  var now = new Date();
+  var currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+  var sg = document.getElementById('bbk-slot-grid');
+  sg.innerHTML = ALL_HOURS.map(function(h) {
+    var isTaken = taken.indexOf(h) > -1;
+    var isSel = bbk.slot === h;
+
+    // Block past hours only when viewing today
+    var isPast = false;
+    if (isSelectedToday) {
+      var parts = h.split(':');
+      var slotMinutes = parseInt(parts[0]) * 60 + parseInt(parts[1] || 0);
+      isPast = slotMinutes <= currentMinutes;
+    }
+
+    var isDisabled = isTaken || isPast;
+    var cls = 'bbk-slot' + (isDisabled ? ' taken' : '') + (isSel && !isDisabled ? ' sel' : '');
+    return '<button class="' + cls + '"' +
+      (isDisabled ? ' disabled' : ' onclick="bbkSelectSlot(\'' + h + '\',this)"') +
+      '>' + h + '</button>';
+  }).join('');
+}
+
+function bbkSelectSlot(slot, el) {
+  bbk.slot = slot;
+  // Only remove .sel from slot-grid buttons, NOT from day-grid buttons
+  document.querySelectorAll('#bbk-slot-grid .bbk-slot').forEach(function(s) {
+    if (!s.classList.contains('taken')) s.classList.remove('sel');
+  });
+  el.classList.add('sel');
+  document.getElementById('bbk-sn4').classList.add('done');
+  bbkUnlock('bbk-step5', 'bbk-sn4');
+  bbkUnlock('bbk-step5', 'bbk-sn5');
+  bbkUpdateSummary();
+}
+
+function bbkSetChannel(ch, el) {
+  bbk.channel = ch;
+  document.querySelectorAll('.bbk-ch').forEach(function(c) { c.classList.remove('sel'); });
+  el.classList.add('sel');
+  bbkUpdateSummary();
+}
+
+function bbkUpdateSummary() {
+  if (!bbk.client || !bbk.svc || !bbk.slot) return;
+  var chLabels = { presencial:'🏪 Presencial', telefono:'📞 Teléfono', instagram:'📸 Instagram', otro:'💬 Otro' };
+  var wrap = document.getElementById('bbk-summary-wrap');
+  wrap.style.display = 'block';
+  document.getElementById('bbk-summary').innerHTML =
+    '<div class="bbk-sum-row"><span class="bbk-sum-lbl">Cliente</span><span class="bbk-sum-val">' + bbk.client.name + '</span></div>' +
+    '<div class="bbk-sum-row"><span class="bbk-sum-lbl">Servicio</span><span class="bbk-sum-val">' + bbk.svc + '</span></div>' +
+    '<div class="bbk-sum-row"><span class="bbk-sum-lbl">Fecha</span><span class="bbk-sum-val">' + bbk.dateKey + '</span></div>' +
+    '<div class="bbk-sum-row"><span class="bbk-sum-lbl">Hora</span><span class="bbk-sum-val gold">' + bbk.slot + '</span></div>' +
+    '<div class="bbk-sum-row"><span class="bbk-sum-lbl">Canal</span><span class="bbk-sum-val">' + (chLabels[bbk.channel]||bbk.channel) + '</span></div>' +
+    '<div class="bbk-sum-row"><span class="bbk-sum-lbl">Precio</span><span class="bbk-sum-val gold">$' + bbk.svcPrice + '</span></div>';
+}
+
+function bbkConfirm() {
+  if (!bbk.client || !bbk.svc || !bbk.slot || !bbk.dateKey) return;
+  DB.appointments.push({
+    dateKey:  bbk.dateKey,
+    slot:     bbk.slot,
+    time:     bbk.slot,
+    date:     bbk.dateKey,
+    client:   bbk.client.name,
+    clientPhone: bbk.client.phone,
+    phone:    bbk.client.phone,
+    service:  bbk.svc,
+    svc:      bbk.svc,
+    channel:  bbk.channel,
+    price:    bbk.svcPrice,
+    barberBooked: true,
+  });
+  closeBarberBook();
+  refreshBarber();
+  renderAgenda();
+  // Toast
+  var t = document.getElementById('confirm-toast');
+  if (t) {
+    t.className = 'success-toast';
+    t.innerHTML = '✓ Cita agendada: <b>' + bbk.slot + '</b> · ' + bbk.client.name + ' · ' + bbk.svc;
+    t.style.display = 'block';
+    setTimeout(function() { t.style.display = 'none'; }, 3500);
+  }
+}
+
+function logout(){session.curUser=null;selSvc='';selSlot='';selDateKey='';goLanding();}
+
+// ── APP ──
+function buildApp(role){document.getElementById('nav-tabs').innerHTML='';document.getElementById('app-body').innerHTML='';if(role==='barber')buildBarberApp();else buildClientApp();}
+
+// ══ BARBER ══
+function buildBarberApp(){
+  const tabs=document.getElementById('nav-tabs'),body=document.getElementById('app-body');
+  body.style.overflow='hidden';
+  [{id:'agenda',label:'Agenda'},{id:'clientes',label:'Clientes'},{id:'miplan',label:'Mi Plan'}].forEach((t,i)=>{
+    const b=document.createElement('button');b.className='ntab'+(i===0?' on':'');b.textContent=t.label;
+    b.onclick=()=>{document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('bv-'+t.id).classList.add('on');};
+    tabs.appendChild(b);
+  });
+  const vA=document.createElement('div');vA.className='view on';vA.id='bv-agenda';
+  const vC=document.createElement('div');vC.className='view';vC.id='bv-clientes';
+  const vM=document.createElement('div');vM.className='view';vM.id='bv-miplan';
+  body.appendChild(vA);body.appendChild(vC);body.appendChild(vM);
+  renderAgenda();renderClients();renderMiPlan();
+}
+
+function renderAgenda(){
+  const el=document.getElementById('bv-agenda');if(!el)return;
+  const dayAppts=DB.appointments.filter(a=>a.dateKey===dk(agendaDate)).sort((a,b)=>a.slot.localeCompare(b.slot));
+  const inc=calcIncome();const todayCount=DB.appointments.filter(a=>a.dateKey===dk(TODAY)).length;
+  const isToday=isTodayDt(agendaDate);
+
+  el.innerHTML=`
+    <div class="stats3">
+      <div class="scard"><div class="sc-label"><span class="live-dot"></span>Citas hoy</div><div class="sc-val">${todayCount}</div></div>
+      <div class="scard"><div class="sc-label">Ingreso total</div><div class="sc-val">$${inc.toLocaleString()}</div></div>
+      <div class="scard"><div class="sc-label">Canales activos</div><div class="sc-val">2</div><div class="sc-sub">Web + WhatsApp</div></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="agenda-toolbar">
+        <div class="day-nav">
+          <button class="day-nav-btn" onclick="shiftDay(-1)" title="Día anterior">&#8249;</button>
+          <div class="week-picker" id="week-picker">
+            <button class="day-label-btn${isToday?' today':''}" onclick="toggleWeekPicker()">
+              ${isToday?'Hoy · ':''}${dayFull(agendaDate)}
+              <span style="margin-left:4px;font-size:9px;opacity:.6;">▾</span>
+            </button>
+            <div class="week-dropdown" id="week-dropdown" style="display:none;"></div>
+          </div>
+          <button class="day-nav-btn" onclick="shiftDay(1)" title="Día siguiente">&#8250;</button>
+          ${!isToday?`<button class="day-nav-btn" onclick="goToday()" title="Ir a hoy" style="font-size:9px;width:auto;padding:0 8px;color:var(--gold);border-color:var(--goldborder);">Hoy</button>`:''}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="bb-btn" onclick="openBarberBook()">
+            ➕ Agendar cita
+          </button>
+          <button class="day-nav-btn" style="width:auto;padding:0 8px;font-size:9px;color:var(--orange);border-color:var(--orangeborder);" onclick="openStrikeModal()">
+            ⚡ Strikes
+          </button>
+          <div class="view-toggle">
+            <button class="vt-btn${agendaViewMode==='list'?' on':''}" onclick="setViewMode('list')" title="Vista lista">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="3" cy="12" r="1" fill="currentColor"/><circle cx="3" cy="18" r="1" fill="currentColor"/></svg>
+            </button>
+            <button class="vt-btn${agendaViewMode==='grid'?' on':''}" onclick="setViewMode('grid')" title="Vista cuadrícula">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="vt-btn${agendaViewMode==='calendar'?' on':''}" onclick="setViewMode('calendar')" title="Vista calendario">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="agenda-content"></div>
+    </div>`;
+
+  renderAgendaContent(dayAppts);
+  buildWeekDropdown();
+}
+
+function renderAgendaContent(dayAppts){
+  const el=document.getElementById('agenda-content');if(!el)return;
+  el.innerHTML='';
+
+  if(agendaViewMode==='list'){
+    if(!dayAppts.length){el.innerHTML=`<div class="empty-day">Sin citas para este día.<br><span style="font-size:10px;color:var(--creamsm);">Usa el bot de WhatsApp o el portal de cliente para agendar.</span></div>`;return;}
+    const wrap=document.createElement('div');wrap.className='list-view';
+    dayAppts.forEach(a=>{
+      const ch=a.channel==='whatsapp'?'badge-wa':a.channel==='paid'?'badge-paid':'badge-web';
+      const lbl=a.channel==='whatsapp'?'WhatsApp':a.channel==='paid'?'Pago Anticip.':'Web';
+      const svc=SVCS.find(s=>s.n===a.service);
+      wrap.innerHTML+=`<div class="appt-card">
+        <div class="ac-time">${a.slot}</div>
+        <div class="ac-info"><div class="ac-name">${a.client}</div><div class="ac-svc">${a.service}${svc?` · $${svc.p}`:''}</div></div>
+        <div class="ac-right"><span class="badge ${ch}">${lbl}</span></div>
+      </div>`;
+    });
+    el.appendChild(wrap);
+  }
+
+  else if(agendaViewMode==='grid'){
+    // Muestra slots de 9:00 a 20:00 cada 60 min en cuadrícula
+    const gridHours=[];for(let h=9;h<=20;h++)gridHours.push(`${h}:00`);
+    const taken=new Map(dayAppts.map(a=>[a.slot,a]));
+    const wrap=document.createElement('div');wrap.className='grid-view';
+    gridHours.forEach(h=>{
+      // busca cita en ese bloque de hora (cualquier slot dentro de esa hora)
+      const hr=parseInt(h);
+      const appt=dayAppts.find(a=>parseInt(a.slot)===hr);
+      const cell=document.createElement('div');
+      if(appt){
+        const ch=appt.channel==='whatsapp'?'rgba(82,184,122,.8)':appt.channel==='paid'?'var(--orange)':'var(--goldl)';
+        cell.className='grid-cell has-appt';
+        cell.innerHTML=`<div class="gc-time">${appt.slot}</div><div class="gc-client">${appt.client}</div><div class="gc-svc">${appt.service}</div>`;
+      } else {
+        cell.className='grid-cell empty';
+        cell.innerHTML=`<div class="gc-time">${h}</div><div style="font-size:9px;color:var(--s4);margin-top:4px;">Disponible</div>`;
+      }
+      wrap.appendChild(cell);
+    });
+    el.appendChild(wrap);
+  }
+
+  else if(agendaViewMode==='calendar'){
+    const wrap=document.createElement('div');wrap.className='cal-outer';
+    const grid=document.createElement('div');grid.className='cal-grid';
+    const tc=document.createElement('div'),ac=document.createElement('div');
+    ALL_HOURS.forEach(h=>{
+      const ts=document.createElement('div');ts.className='t-slot';ts.textContent=h;tc.appendChild(ts);
+      const as=document.createElement('div');as.className='a-slot';
+      const a=dayAppts.find(x=>x.slot===h);
+      if(a){const b=document.createElement('div');b.className='ab '+(a.channel==='whatsapp'?'ab-wa':a.channel==='paid'?'ab-paid':a.channel==='client'?'ab-b':'ab-g');b.innerHTML=`<div class="ab-dot"></div>${a.client} · ${a.service}`;as.appendChild(b);}
+      ac.appendChild(as);
+    });
+    grid.appendChild(tc);grid.appendChild(ac);wrap.appendChild(grid);
+    if(!dayAppts.length){const empty=document.createElement('div');empty.className='empty-day';empty.textContent='Sin citas para este día.';wrap.appendChild(empty);}
+    el.appendChild(wrap);
+  }
+}
+
+function setViewMode(m){agendaViewMode=m;renderAgenda();}
+function shiftDay(n){agendaDate=new Date(agendaDate);agendaDate.setDate(agendaDate.getDate()+n);weekPickerOpen=false;renderAgenda();}
+function goToday(){agendaDate=new Date(TODAY);weekPickerOpen=false;renderAgenda();}
+
+function buildWeekDropdown(){
+  const dd=document.getElementById('week-dropdown');if(!dd)return;
+  dd.innerHTML='';
+  getWeekDays().forEach(d=>{
+    const count=apptCountForDay(d);
+    const opt=document.createElement('div');
+    opt.className='week-day-opt'+(dk(d)===dk(agendaDate)?' sel':'')+(isTodayDt(d)?' today-opt':'');
+    opt.innerHTML=`<span>${isTodayDt(d)?'<b>Hoy</b> · ':''} ${dayFull(d)}</span><span class="appt-count">${count} cita${count!==1?'s':''}</span>`;
+    opt.onclick=()=>{agendaDate=new Date(d);weekPickerOpen=false;renderAgenda();};
+    dd.appendChild(opt);
+  });
+}
+function toggleWeekPicker(){
+  weekPickerOpen=!weekPickerOpen;
+  const dd=document.getElementById('week-dropdown');
+  if(dd){dd.style.display=weekPickerOpen?'block':'none';}
+  if(weekPickerOpen)buildWeekDropdown();
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#week-picker')){weekPickerOpen=false;const dd=document.getElementById('week-dropdown');if(dd)dd.style.display='none';}});
+
+// ── STRIKE MODAL ──
+function openStrikeModal(){
+  const list=document.getElementById('sm-client-list');list.innerHTML='';
+  DB.users.filter(u=>u.role==='client').forEach(u=>{
+    const row=document.createElement('div');row.className='sm-client-row';
+    const dots=[0,1,2].map(i=>`<div class="sm-sd${i<u.strikes?' on':''}"></div>`).join('');
+    row.innerHTML=`<div><div class="sm-client-name">${u.name}</div><div class="sm-client-phone">+52 ${fmtPhone(u.phone)}</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sm-strikes">${dots}</div>
+      <button class="sm-add-btn" ${u.strikes>=3?'disabled':''} onclick="addStrike('${u.phone}')">
+        ${u.strikes>=3?'Máx':'+ Strike'}
+      </button></div>`;
+    list.appendChild(row);
+  });
+  document.getElementById('strike-modal').style.display='flex';
+}
+function closeStrikeModal(){document.getElementById('strike-modal').style.display='none';}
+function addStrike(phone){
+  const u=DB.users.find(x=>x.phone===phone);if(!u||u.strikes>=3)return;
+  u.strikes=Math.min(3,u.strikes+1);
+  openStrikeModal();// re-render list
+  renderClients();// update clients tab if open
+}
+
+function renderClients(){
+  const el=document.getElementById('bv-clientes');if(!el)return;el.innerHTML='';
+  const hdr=document.createElement('div');hdr.style.cssText='display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;';
+  hdr.innerHTML='<div class="sec-hdr" style="margin-bottom:0;">Directorio de clientes</div>';
+  const btnsWrap=document.createElement('div');btnsWrap.style.cssText='display:flex;gap:8px;align-items:center;';
+  const sBtn=document.createElement('button');sBtn.className='strike-add-btn';sBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Añadir Strike';sBtn.onclick=openStrikeModal;
+  const rBtn=document.createElement('button');rBtn.className='reset-btn';rBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.75"/></svg> Resetear';rBtn.onclick=()=>showResetPicker(el);
+  btnsWrap.appendChild(sBtn);btnsWrap.appendChild(rBtn);hdr.appendChild(btnsWrap);el.appendChild(hdr);
+  const tw=document.createElement('div');tw.className='table-wrap';
+  tw.innerHTML='<div class="th"><span>Cliente</span><span>Teléfono</span><span>Strikes</span><span>Estado</span><span>Acciones</span></div>';
+  const rows=document.createElement('div');rows.id='clients-rows';
+  DB.users.filter(u=>u.role==='client').forEach(u=>{
+    const row=document.createElement('div');row.className='tr';
+    const dots=[0,1,2].map(i=>`<div class="sd${i<u.strikes?' on':''}"></div>`).join('');
+    const badge=u.strikes>=3?'<span class="badge badge-block">Bloqueado</span>':u.strikes>=2?'<span class="badge badge-warn">Pago Anticip.</span>':'<span class="badge badge-ok">Activo</span>';
+    const addBtn=u.strikes<3?`<button class="strike-add-btn" onclick="addStrikeInline('${u.phone}')" style="font-size:8px;padding:2px 7px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="9" height="9"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>+</button>`:`<span style="font-size:9px;color:var(--creamsm);">Máx</span>`;
+    row.innerHTML=`<div><div class="tr-name">${u.name}</div></div><div class="tr-phone">+52 ${fmtPhone(u.phone)}</div><div class="strikes">${dots}</div>${badge}<div>${addBtn}</div>`;
+    rows.appendChild(row);
+  });
+  tw.appendChild(rows);el.appendChild(tw);
+  const pc=document.createElement('div');pc.id='reset-popover-container';el.appendChild(pc);
+}
+function addStrikeInline(phone){const u=DB.users.find(x=>x.phone===phone);if(!u||u.strikes>=3)return;u.strikes=Math.min(3,u.strikes+1);renderClients();}
+function showResetPicker(el){
+  const c=document.getElementById('reset-popover-container');if(!c)return;
+  const clients=DB.users.filter(u=>u.role==='client'&&u.strikes>0);
+  if(!clients.length){c.innerHTML=`<div class="popover-wrap" style="margin-top:8px;display:flex;align-items:center;gap:10px;"><span style="font-size:11px;color:var(--cream);flex:1;">Ningún cliente tiene strikes.</span><button class="rp-cancel" onclick="document.getElementById('reset-popover-container').innerHTML=''">×</button></div>`;return;}
+  c.innerHTML=`<div class="popover-wrap" style="margin-top:8px;flex-direction:column;align-items:stretch;gap:10px;">
+    <div style="font-size:11px;color:var(--cream);">Resetear strikes de:</div>
+    <select id="reset-select" style="background:var(--s2);border:1px solid var(--s3);border-radius:var(--r);padding:8px 10px;color:var(--cream);font-family:var(--ff);font-size:12px;outline:none;width:100%;">${clients.map(cc=>`<option value="${cc.phone}">${cc.name} (${cc.strikes} strike${cc.strikes>1?'s':''})</option>`).join('')}</select>
+    <div style="display:flex;gap:8px;"><button class="rp-confirm" style="flex:1;" onclick="doReset()">Confirmar</button><button class="rp-cancel" style="flex:1;" onclick="document.getElementById('reset-popover-container').innerHTML=''">Cancelar</button></div>
+  </div>`;
+}
+function doReset(){
+  const sel=document.getElementById('reset-select');if(!sel)return;
+  const u=DB.users.find(x=>x.phone===sel.value);if(!u)return;
+  const prev=u.strikes;u.strikes=0;
+  const c=document.getElementById('reset-popover-container');
+  c.innerHTML=`<div class="popover-wrap" style="margin-top:8px;background:var(--greenfaint);border-color:var(--greenborder);display:flex;align-items:center;gap:10px;"><span style="font-size:11px;color:var(--green);flex:1;">${u.name} — ${prev} strike${prev>1?'s':''} eliminado${prev>1?'s':''}.</span><button class="rp-cancel" onclick="renderClients()">Cerrar</button></div>`;
+  renderClients();
+}
+function refreshBarber(){renderAgenda();}
+
+// ══ CLIENT ══
+function buildClientApp(){
+  const tabs=document.getElementById('nav-tabs'),body=document.getElementById('app-body');body.style.overflow='hidden';
+  [{id:'agendar',label:'Agendar'},{id:'mis-citas',label:'Mis Citas'},{id:'tienda',label:'Tienda'}].forEach((t,i)=>{
+    const b=document.createElement('button');b.className='ntab'+(i===0?' on':'');b.textContent=t.label;
+    b.onclick=()=>{document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('cv-'+t.id).classList.add('on');if(t.id==='mis-citas')renderMyCitas();if(t.id==='tienda')renderTienda();};
+    tabs.appendChild(b);
+  });
+  const vBook=document.createElement('div');vBook.className='view on';vBook.id='cv-agendar';
+  const vMy=document.createElement('div');vMy.className='view';vMy.id='cv-mis-citas';
+  const vShop=document.createElement('div');vShop.className='view';vShop.id='cv-tienda';
+  body.appendChild(vBook);body.appendChild(vMy);body.appendChild(vShop);renderBookingView();
+}
+function renderBookingView(){
+  const u=session.curUser;const el=document.getElementById('cv-agendar');if(!el)return;el.innerHTML='';
+  if(u.strikes>=3){renderPaymentGate(el);return;}
+  if(u.strikes>=2)el.innerHTML+=`<div style="background:var(--orangefaint);border:1px solid var(--orangeborder);border-radius:var(--r);padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--orange);"><div style="display:flex;gap:3px;">${[0,1,2].map(i=>`<div class="sd${i<u.strikes?' on':''}"></div>`).join('')}</div><div>Tienes <b>${u.strikes} strikes</b>. Un incumplimiento más bloqueará tu cuenta.</div></div>`;
+  const dayHtml=getWeekDays().map(d=>{const dkk=dk(d);const lbl=(isTodayDt(d)?'Hoy · ':'')+dayLbl(d);return `<div class="svc-card${selDateKey===dkk?' sel':''}" onclick="selectDay('${dkk}')" style="text-align:center;"><div class="svc-name" style="font-size:11px;">${lbl}</div></div>`;}).join('');
+  el.innerHTML+=`<div class="booking-card"><div class="bc-step"><div class="bc-num">1</div>Elige el día</div><div class="svc-grid" id="day-grid">${dayHtml}</div></div>
+  <div class="booking-card" id="svc-step-card" style="display:none;"><div class="bc-step"><div class="bc-num">2</div>Elige tu servicio</div><div class="svc-grid" id="svc-grid"></div></div>
+  <div class="booking-card" id="slots-card" style="display:none;"><div class="bc-step"><div class="bc-num">3</div>Horario disponible</div><div class="slots-wrap" id="slots-wrap"></div></div>
+  <button class="confirm-btn" id="confirm-btn" disabled onclick="confirmBooking()">Selecciona día, servicio y horario</button>
+  <div id="confirm-toast" style="display:none;"></div>`;
+}
+function selectDay(dkk){selDateKey=dkk;selSvc='';selSlot='';document.getElementById('svc-step-card').style.display='block';document.getElementById('slots-card').style.display='none';document.getElementById('confirm-btn').disabled=true;document.querySelectorAll('#day-grid .svc-card').forEach(c=>{c.classList.toggle('sel',c.getAttribute('onclick').includes("'"+dkk+"'"));});renderSvcGrid();}
+function renderSvcGrid(){const g=document.getElementById('svc-grid');if(!g)return;g.innerHTML='';SVCS.forEach(s=>{const c=document.createElement('div');c.className='svc-card'+(selSvc===s.n?' sel':'');c.innerHTML=`<div class="svc-name">${s.n}</div><div class="svc-price">$${s.p}</div>`;c.onclick=()=>{selSvc=s.n;selSlot='';renderSvcGrid();renderSlots();document.getElementById('slots-card').style.display='block';updateConfirm();};g.appendChild(c);});}
+function renderSlots(){const g=document.getElementById('slots-wrap');if(!g)return;g.innerHTML='';const d=dateFromKey(selDateKey);const taken=takenForDay(d);ALL_HOURS.forEach(h=>{if(taken.has(h))return;const p=document.createElement('div');p.className='slot'+(selSlot===h?' sel':'');p.textContent=h;p.onclick=()=>{selSlot=h;renderSlots();updateConfirm();};g.appendChild(p);});if(!g.children.length)g.innerHTML='<div style="font-size:11px;color:var(--creamsm);">No hay horarios disponibles.</div>';}
+function updateConfirm(){const btn=document.getElementById('confirm-btn');if(!btn)return;if(selDateKey&&selSvc&&selSlot){btn.disabled=false;btn.textContent='Confirmar — '+selSlot+' · '+selSvc;}else{btn.disabled=true;btn.textContent='Selecciona día, servicio y horario';}}
+function confirmBooking(){if(!selSvc||!selSlot||!selDateKey)return;const u=session.curUser;DB.appointments.push({dateKey:selDateKey,slot:selSlot,client:u.name,phone:u.phone,service:selSvc,channel:'client'});refreshBarber();renderSlots();const toast=document.getElementById('confirm-toast');toast.className='success-toast';toast.innerHTML='Cita confirmada: <b>'+selDateKey+' '+selSlot+'</b> · '+selSvc+' · #BF'+Math.floor(1000+Math.random()*9000);toast.style.display='block';selSvc='';selSlot='';renderSvcGrid();document.getElementById('slots-card').style.display='none';document.getElementById('confirm-btn').disabled=true;document.getElementById('confirm-btn').textContent='Selecciona día, servicio y horario';setTimeout(()=>{if(toast)toast.style.display='none';},5000);}
+function renderPaymentGate(el){selSvc='';selSlot='';selDateKey='';const u=session.curUser;const dots=[0,1,2].map(i=>`<div class="strike-big${i<u.strikes?' on':' off'}"></div>`).join('');el.innerHTML=`<div class="payment-gate"><div class="pg-hdr"><div class="pg-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d95555" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><div class="pg-title">Cuenta bloqueada</div><div class="pg-sub">Tienes <b style="color:var(--red);">${u.strikes} strikes</b>. Para agendar debes realizar pago anticipado.</div></div></div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--creamsm);">Strikes:</span><div style="display:flex;gap:5px;">${dots}</div></div><hr class="pg-div"><div><div class="field-label" style="margin-bottom:8px;">1. Servicio</div><div class="svc-grid" id="pg-svc-grid"></div></div><div id="pg-slots-section" style="display:none;"><div class="field-label" style="margin-bottom:8px;">2. Horario</div><div class="slots-wrap" id="pg-slots-wrap"></div></div><div id="pg-payment-section" style="display:none;"><div class="field-label" style="margin-bottom:8px;">3. Pago anticipado</div><div class="pg-svc-sum" id="pg-svc-sum"></div></div><div id="pg-link-section" style="display:none;"><div class="pg-link-box"><span class="pg-link-url" id="pg-link-url"></span><button class="pg-copy-btn" onclick="this.textContent='¡Copiado!';setTimeout(()=>this.textContent='Copiar',2000)">Copiar</button></div></div><div id="pg-action-section" style="display:none;flex-direction:column;gap:8px;"><button class="btn-pay" onclick="simulatePay()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Pagar ahora</button><button class="btn-pay-ghost" onclick="renderBookingView()">Cancelar</button></div></div>`;renderPGSvcGrid();}
+function renderPGSvcGrid(){const g=document.getElementById('pg-svc-grid');if(!g)return;g.innerHTML='';SVCS.forEach(s=>{const c=document.createElement('div');c.className='svc-card'+(selSvc===s.n?' sel':'');c.innerHTML=`<div class="svc-name">${s.n}</div><div class="svc-price">$${s.p}</div>`;c.onclick=()=>{selSvc=s.n;selSlot='';selDateKey=dk(TODAY);renderPGSvcGrid();renderPGSlots();document.getElementById('pg-slots-section').style.display='block';['pg-payment-section','pg-link-section','pg-action-section'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});};g.appendChild(c);});}
+function renderPGSlots(){const g=document.getElementById('pg-slots-wrap');if(!g)return;g.innerHTML='';const taken=takenForDay(TODAY);ALL_HOURS.forEach(h=>{if(taken.has(h))return;const p=document.createElement('div');p.className='slot'+(selSlot===h?' sel':'');p.textContent=h;p.onclick=()=>{selSlot=h;renderPGSlots();showPaymentDetails();};g.appendChild(p);});if(!g.children.length)g.innerHTML='<div style="font-size:11px;color:var(--creamsm);">No hay horarios disponibles.</div>';}
+function showPaymentDetails(){if(!selSvc||!selSlot)return;const svc=SVCS.find(s=>s.n===selSvc);const payLink='https://pay.barberflow.mx/'+Math.random().toString(36).slice(2,10).toUpperCase();DB.pendingPayments[session.curUser.phone]={svc:selSvc,slot:selSlot,dateKey:dk(TODAY),amount:svc.p,link:payLink};document.getElementById('pg-svc-sum').innerHTML=`<div><div class="pg-svc-name">${selSvc}</div><div class="pg-svc-slot">${selSlot} · ${dayLbl(TODAY)}</div></div><div class="pg-price">$${svc.p}</div>`;document.getElementById('pg-link-url').textContent=payLink;['pg-payment-section','pg-link-section','pg-action-section'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.display='flex';e.style.flexDirection='column';}});document.getElementById('pg-payment-section').style.flexDirection='';}
+function simulatePay(){const el=document.getElementById('cv-agendar');if(!el)return;const p=DB.pendingPayments[session.curUser.phone];if(!p)return;el.innerHTML=`<div class="pay-processing"><div class="pay-spinner"></div><div style="font-family:var(--fft);font-size:16px;color:var(--orange);">Procesando pago...</div><div style="font-size:11px;color:var(--creamsm);">Conectando con pasarela segura</div></div>`;setTimeout(()=>confirmPaidBooking(p),2000);}
+function confirmPaidBooking(p){const u=session.curUser;const confNum='BF'+Math.floor(10000+Math.random()*90000);DB.appointments.push({dateKey:p.dateKey,slot:p.slot,client:u.name,phone:u.phone,service:p.svc,channel:'paid'});delete DB.pendingPayments[u.phone];refreshBarber();const el=document.getElementById('cv-agendar');if(!el)return;el.innerHTML=`<div class="pay-success"><div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="#52b87a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><div class="pay-success-title">Pago confirmado</div><div style="font-size:11px;color:var(--creamsm);">Cita agendada exitosamente.</div><div class="pay-receipt"><div class="pay-receipt-row"><span class="label">Servicio</span><span class="val">${p.svc}</span></div><div class="pay-receipt-row"><span class="label">Fecha</span><span class="val">${p.dateKey} · ${p.slot}</span></div><div class="pay-receipt-row"><span class="label">Monto</span><span class="val-gold">$${p.amount}</span></div><div class="pay-receipt-row"><span class="label">Confirmación</span><span class="val">#${confNum}</span></div></div><button class="btn-book-now" onclick="renderBookingView()">Agendar otra cita</button></div>`;}
+function renderMyCitas(){const el=document.getElementById('cv-mis-citas');if(!el)return;const u=session.curUser;const mine=DB.appointments.filter(a=>a.phone===u.phone||a.client===u.name);el.innerHTML=`<div class="sec-hdr">Tus citas</div>`;if(!mine.length){el.innerHTML+='<div style="color:var(--creamsm);font-size:12px;padding:8px 0;">No tienes citas aún.</div>';return;}mine.sort((a,b)=>(a.dateKey+a.slot).localeCompare(b.dateKey+b.slot)).forEach(a=>{const badge=a.channel==='paid'?'<span class="badge badge-paid">Pagado anticip.</span>':'<span class="badge badge-ok">Confirmada</span>';el.innerHTML+=`<div class="appt-card"><div class="ac-time">${a.slot}</div><div class="ac-info"><div class="ac-name">${a.service}</div><div class="ac-svc">${a.dateKey}</div></div>${badge}</div>`;});}
+function renderTienda(){const el=document.getElementById('cv-tienda');if(!el)return;el.innerHTML=`<div class="sec-hdr">Productos disponibles</div><div class="prod-grid"></div>`;const g=el.querySelector('.prod-grid');PRODS.forEach(p=>{const c=document.createElement('div');c.className='prod-card';c.innerHTML=`<div class="prod-emo">${p.i}</div><div class="prod-n">${p.n}</div><div class="prod-p">$${p.p}</div><button class="prod-btn" onclick="openQR('${p.n}',${p.p})">Comprar & Generar QR</button>`;g.appendChild(c);});}
+
+// ══ WHATSAPP ══
+function addMsg(type,html,delay=0){return new Promise(res=>setTimeout(()=>{const c=document.getElementById('wa-msgs');if(!c)return res();const b=document.createElement('div');b.className='bbl '+type;b.innerHTML=html;c.appendChild(b);c.scrollTop=c.scrollHeight;res();},delay));}
+function addBtns(html,btns){return new Promise(res=>{const c=document.getElementById('wa-msgs');if(!c)return res();const wrap=document.createElement('div');wrap.className='bbl b';wrap.innerHTML=html;const bw=document.createElement('div');bw.className='wa-btns-wrap';btns.forEach(b=>{const btn=document.createElement('button');btn.className='wa-btn';btn.textContent=b.label;btn.onclick=()=>{wrap.querySelectorAll('.wa-btn,.day-pill').forEach(x=>x.disabled=true);b.action();};bw.appendChild(btn);});wrap.appendChild(bw);c.appendChild(wrap);c.scrollTop=c.scrollHeight;res();});}
+function addDayPills(html,days){return new Promise(res=>{const c=document.getElementById('wa-msgs');if(!c)return res();const wrap=document.createElement('div');wrap.className='bbl b';wrap.innerHTML=html;const pills=document.createElement('div');pills.className='day-pills';days.forEach(d=>{const btn=document.createElement('button');btn.className='day-pill';const dkk=dk(d);const lbl=(isTodayDt(d)?'Hoy · ':'')+dayLbl(d);btn.textContent=lbl;btn.onclick=()=>{wrap.querySelectorAll('.day-pill').forEach(x=>x.disabled=true);waDateKey=dkk;addMsg('u',lbl).then(()=>setTimeout(()=>waShowHours(),350));};pills.appendChild(btn);});wrap.appendChild(pills);c.appendChild(wrap);c.scrollTop=c.scrollHeight;res();});}
+async function startWA(){const c=document.getElementById('wa-msgs');if(!c)return;c.innerHTML='';waState='name';waUser='';waPhone10='';waPhoneFmt='';waSvc='';waDateKey='';await addMsg('b','<b>¡Hola! Bienvenido a BarberFlow.</b><br>Soy tu asistente de reservas. ¿Cómo te llamas?',200);}
+async function sendWA(){const inp=document.getElementById('wa-inp');if(!inp)return;const msg=inp.value.trim();if(!msg)return;inp.value='';await addMsg('u',msg);setTimeout(()=>processWA(msg),350);}
+async function processWA(msg){
+  if(waState==='name'){
+    waUser=msg;waPhone10=genPhone10();waPhoneFmt=fmtPhone(waPhone10);
+    const ex=DB.users.find(u=>u.name.toLowerCase()===msg.toLowerCase()&&u.role==='client');
+    if(!ex)DB.users.push({phone:waPhone10,name:waUser,role:'client',strikes:0});
+    const u=DB.users.find(x=>x.name.toLowerCase()===msg.toLowerCase()&&x.role==='client');
+    waState='menu';
+    await addMsg('s','📱 Número +52 '+waPhoneFmt+' registrado en la base de datos',300);
+    if(u&&u.strikes>=3){await addMsg('b','Hola <b>'+waUser+'</b>, tu cuenta tiene <b>'+u.strikes+' strikes</b>.',400);await addMsg('pay-link','Para agendar realiza tu pago anticipado:<br><b>https://pay.barberflow.mx/'+Math.random().toString(36).slice(2,10).toUpperCase()+'</b><br>Tu cita se confirmará al recibir el pago.',600);}
+    else await addBtns('Bienvenido, <b>'+waUser+'</b>. ¿Qué deseas?',[{label:'📅 Agendar una cita',action:()=>waShowSvcs()},{label:'📋 Ver mis citas',action:()=>waVerCitas()}]);
+  } else if(waState==='msg'){await addMsg('b','Un barbero te contactará pronto. 💈',300);waState='idle';}
+}
+async function waShowSvcs(){waState='svc';await addBtns('Selecciona el servicio:',[{label:'✂️ Corte Clásico — $280',action:()=>waPick('Corte Clásico')},{label:'🧔 Barba — $180',action:()=>waPick('Barba')},{label:'💈 Corte + Barba — $420',action:()=>waPick('Corte + Barba')},{label:'🎨 Tinte — $350',action:()=>waPick('Tinte')},{label:'✏️ Diseño — $200',action:()=>waPick('Diseño')}]);}
+async function waPick(svc){waSvc=svc;waState='day';await addDayPills('Selecciona el <b>día</b> para tu <b>'+svc+'</b>:',getWeekDays());}
+async function waShowHours(){waState='slot';const d=dateFromKey(waDateKey);const taken=takenForDay(d);const avail=BOT_HOURS.filter(h=>!taken.has(h));if(!avail.length){await addMsg('b','No hay horarios disponibles ese día.',300);waState='day';return;}await addBtns('Horarios disponibles (9:00–20:00):',avail.slice(0,12).map(h=>({label:h,action:()=>waBook(waDateKey,h,waSvc)})));}
+async function waBook(dkk,slot,svc){if(takenForDay(dateFromKey(dkk)).has(slot)){await addMsg('b','Ese horario ya fue tomado.',200);await waShowHours();return;}const confNum='BF'+Math.floor(10000+Math.random()*90000);const d=dateFromKey(dkk);DB.appointments.push({dateKey:dkk,slot,client:waUser,phone:waPhone10,service:svc,channel:'whatsapp'});refreshBarber();await addMsg('u',slot,0);await addMsg('b','✅ <b>Cita confirmada</b><br>'+dayLbl(d)+' · '+slot+' — '+svc,400);await addMsg('s','Sincronizado al dashboard del barbero',600);setTimeout(()=>buildOnboardingCard(confNum,svc,dkk,slot),900);waState='idle';}
+async function waVerCitas(){const mine=DB.appointments.filter(a=>a.client===waUser);if(!mine.length){await addMsg('b','No tienes citas aún.',300);return;}let html='Tus citas:<br>';mine.forEach(a=>{const d=dateFromKey(a.dateKey);html+=`• ${dayLbl(d)} ${a.slot} — ${a.service}<br>`;});await addMsg('b',html,300);waState='idle';}
+function buildOnboardingCard(confNum,svc,dkk,slot){const c=document.getElementById('wa-msgs');if(!c)return;const d=dateFromKey(dkk);const card=document.createElement('div');card.className='bbl onboarding';card.innerHTML=`<div class="ob-hdr"><div class="ob-hdr-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#52b87a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ob-hdr-title">¡Cuenta creada y cita confirmada!</div></div><div class="ob-body"><div class="ob-msg">Hola <b>${waUser}</b>, tu número quedó registrado en BarberFlow. Puedes acceder a tu portal en cualquier momento.</div><div class="ob-creds"><div class="ob-row"><span class="ob-lbl">Tu teléfono (usuario)</span><span class="ob-val">+52 ${waPhoneFmt}</span></div><div class="ob-div"></div><div class="ob-row"><span class="ob-lbl">Confirmación</span><span class="ob-val">#${confNum}</span></div><div class="ob-row"><span class="ob-lbl">Servicio</span><span class="ob-val">${svc}</span></div><div class="ob-row"><span class="ob-lbl">Fecha y hora</span><span class="ob-val">${dayLbl(d)} · ${slot}</span></div></div><button class="ob-link-btn" onclick="launchClientPortal('${waPhone10}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Ir a mi portal de cliente →</button><div class="ob-note">Usa <b>+52 ${waPhoneFmt}</b> para iniciar sesión.</div></div>`;c.appendChild(card);c.scrollTop=c.scrollHeight;}
+function launchClientPortal(p){const u=DB.users.find(x=>x.phone===p);if(u&&u.role==='client'){session.role='client';loginAs(u);}}
+
+function openQR(name,price){document.getElementById('qr-title').textContent=name;document.getElementById('qr-price').textContent='$'+price+' MXN';const svg=document.getElementById('qr-svg');svg.innerHTML='';const seed=name.length*11+price;const cells=9,sz=110,cs=sz/(cells+2),off=cs;for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){const fill=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3)||Math.sin(r*seed+c*37+seed*1.4)>.15;if(fill){const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x',off+c*cs);rect.setAttribute('y',off+r*cs);rect.setAttribute('width',cs-.6);rect.setAttribute('height',cs-.6);rect.setAttribute('fill','#c5a059');rect.setAttribute('rx','1');svg.appendChild(rect);}}document.getElementById('qr-modal').style.display='flex';}
+function closeQR(){document.getElementById('qr-modal').style.display='none';}
+
+/* ════════════════════════════════
+   INTEGRATION PATCHES
+════════════════════════════════ */
+(function(){
+  // Override logout to go back to LP landing, not app landing
+  var _origLogout = window.logout;
+  window.logout = function(){
+    if(_origLogout) _origLogout();
+    showLanding();
+  };
+
+  // When user is logged in via WA portal link, show app-page
+  var _origLaunch = window.launchClientPortal;
+  window.launchClientPortal = function(p){
+    document.getElementById('lp-page').style.display = 'none';
+    document.getElementById('app-page').style.display = 'block';
+    document.getElementById('back-to-landing').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    if(_origLaunch) _origLaunch(p);
+  };
+
+  // Override goLanding inside app to just show scr-landing (within app)
+  // but logout will take to real LP
+})();
+</script>
+
+<!-- CHURN MODAL -->
+<div class="churn-overlay" id="churn-modal" onclick="if(event.target===this)closeChurnModal()">
+  <div class="churn-modal">
+    <div class="cm-header">
+      <div class="cm-ico">⚠️</div>
+      <div class="cm-title">¿Cancelar tu suscripción?</div>
+      <div class="cm-sub" id="cm-months-msg"></div>
+    </div>
+    <div class="cm-body">
+      <div class="cm-warn" id="cm-penalty-box">
+        <div class="cm-warn-title">💸 Cargos por rescisión anticipada</div>
+        <div id="cm-penalty-items"></div>
+        <hr class="cm-sep">
+        <div class="cm-total">
+          <span class="cm-total-lbl">Total cargo hoy</span>
+          <span class="cm-total-val" id="cm-penalty-total"></span>
+        </div>
+      </div>
+      <div class="cm-perm">
+        <span>📋</span>
+        <span>Al contratar aceptaste un <b>compromiso mínimo de 3 meses</b> que protege la inversión de configuración y los descuentos otorgados.</span>
+      </div>
+      <div class="cm-actions">
+        <button class="btn-stay-big" onclick="closeChurnModal()">Mantener mi suscripción ✓</button>
+        <button class="btn-confirm-cancel" id="cm-confirm-btn" onclick="confirmChurn()">Cancelar</button>
+      </div>
+      <p class="cm-note">Al confirmar, autorizas el cargo inmediato. Si tienes dudas escríbenos antes de cancelar.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- URGENCY MODAL -->
+<div class="urg-overlay" id="urg-overlay" onclick="if(event.target===this)closeUrgencyModal()">
+  <div class="urg-modal">
+    <div class="urg-header">
+      <div class="urg-ico">🚨</div>
+      <div>
+        <div class="urg-title">Modo Urgencia</div>
+        <div class="urg-sub">Se notificará a todos tus clientes con cita pendiente hoy para que reagenden.</div>
+      </div>
+    </div>
+    <div class="urg-body">
+      <div>
+        <div class="urg-citas-title">Citas que recibirán notificación hoy</div>
+        <div id="urg-citas-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div class="urg-msg-box">
+        <div class="urg-msg-lbl">Mensaje que recibirán por WhatsApp</div>
+        <div class="urg-msg-preview" id="urg-msg-preview"></div>
+      </div>
+      <div class="urg-actions">
+        <button class="urg-confirm-btn" onclick="confirmUrgency()">
+          🚨 Notificar a todos y activar modo urgencia
+        </button>
+        <button class="urg-cancel-btn" onclick="closeUrgencyModal()">
+          Cancelar — seguiré con mis citas
+        </button>
+      </div>
+      <p class="urg-note">
+        Cada cliente recibirá un WhatsApp personalizado con tu nombre y podrá reagendar desde su portal.<br>
+        Esta acción queda registrada en el historial.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- BARBER QUICK BOOK MODAL -->
+<div class="bbk-overlay" id="bbk-overlay" onclick="if(event.target===this)closeBarberBook()">
+  <div class="bbk-modal">
+    <div class="bbk-header">
+      <div class="bbk-title-row">
+        <div class="bbk-ico">📅</div>
+        <div>
+          <div class="bbk-title">Nueva cita</div>
+          <div class="bbk-sub" id="bbk-sub">Selecciona cliente, servicio y horario</div>
+        </div>
+      </div>
+      <button class="bbk-close" onclick="closeBarberBook()">✕</button>
+    </div>
+    <div class="bbk-body">
+
+      <!-- STEP 1: Cliente -->
+      <div>
+        <div class="bbk-step">
+          <div class="bbk-step-num" id="bbk-sn1">1</div>
+          Cliente
+        </div>
+        <div class="bbk-field">
+          <input class="bbk-input" id="bbk-client-inp"
+            placeholder="Buscar cliente por nombre o teléfono..."
+            oninput="bbkSearchClient(this.value)" autocomplete="off">
+          <div class="bbk-suggestions" id="bbk-suggestions"></div>
+        </div>
+        <!-- Walk-in -->
+        <div id="bbk-walkin-toggle" class="bbk-walkin" onclick="bbkToggleWalkin()" style="margin-top:7px;">
+          <div class="bbk-walkin-ico">🚶</div>
+          <div style="flex:1;">
+            <div class="bbk-walkin-t">Cliente de paso</div>
+            <div class="bbk-walkin-s">Registra su nombre y teléfono para no perderlo</div>
+          </div>
+          <span id="bbk-walkin-arrow" style="color:var(--gold);font-size:11px;transition:transform .2s;">▾</span>
+        </div>
+        <!-- Walk-in mini form (hidden by default) -->
+        <div id="bbk-walkin-form" style="display:none;background:rgba(197,160,89,.05);border:1px solid var(--goldborder);border-radius:8px;padding:12px 14px;margin-top:6px;display:none;flex-direction:column;gap:8px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);margin-bottom:2px;">Datos del cliente de paso</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <label style="font-size:10px;color:var(--creamsm);">Nombre <span style="color:var(--red);">*</span></label>
+            <input class="bbk-input" id="bbk-walkin-name" placeholder="Ej. Carlos Mendoza" maxlength="60">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <label style="font-size:10px;color:var(--creamsm);">Teléfono <span style="color:var(--creamsm);font-size:9px;">(recomendado — para campañas y seguimiento)</span></label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span style="background:var(--s2);border:1px solid var(--s3);border-radius:8px;padding:9px 10px;font-size:11px;color:var(--creamsm);white-space:nowrap;">+52</span>
+              <input class="bbk-input" id="bbk-walkin-phone" placeholder="10 dígitos (opcional)" maxlength="10" type="tel"
+                style="flex:1;" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+          </div>
+          <div style="font-size:10px;color:var(--creamsm);line-height:1.6;background:var(--s2);border-radius:6px;padding:7px 9px;">
+            💡 <b style="color:var(--cream);">Si ingresas su teléfono</b> quedará registrado como cliente y podrás incluirlo en campañas de WhatsApp, recordatorios y reactivaciones automáticas.
+          </div>
+          <div style="display:flex;gap:7px;">
+            <button onclick="bbkConfirmWalkin()" style="flex:1;background:var(--goldd);color:#111;border:none;padding:9px;border-radius:7px;font-family:var(--ff);font-size:12px;font-weight:700;cursor:pointer;">
+              Agregar cliente →
+            </button>
+            <button onclick="bbkToggleWalkin()" style="background:transparent;border:1px solid var(--s3);color:var(--creamsm);padding:9px 12px;border-radius:7px;font-family:var(--ff);font-size:11px;cursor:pointer;">
+              Cancelar
+            </button>
+          </div>
+        </div>
+        <div id="bbk-client-selected" style="display:none;background:rgba(82,184,122,.06);border:1px solid rgba(82,184,122,.22);border-radius:8px;padding:9px 12px;margin-top:7px;font-size:12px;display:none;align-items:center;justify-content:space-between;">
+          <div>
+            <span style="font-weight:600;color:var(--cream);" id="bbk-sel-name"></span>
+            <span style="font-size:10px;color:var(--creamsm);margin-left:8px;" id="bbk-sel-phone"></span>
+          </div>
+          <button onclick="bbkClearClient()" style="background:transparent;border:none;color:var(--creamsm);cursor:pointer;font-size:12px;">✕</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Servicio -->
+      <div id="bbk-step2" style="opacity:.4;pointer-events:none;transition:opacity .3s;">
+        <div class="bbk-step">
+          <div class="bbk-step-num" id="bbk-sn2">2</div>
+          Servicio
+        </div>
+        <div class="bbk-svc-grid" id="bbk-svc-grid"></div>
+      </div>
+
+      <!-- STEP 3: Fecha -->
+      <div id="bbk-step3" style="opacity:.4;pointer-events:none;transition:opacity .3s;">
+        <div class="bbk-step">
+          <div class="bbk-step-num" id="bbk-sn3">3</div>
+          Fecha
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="bbk-day-grid"></div>
+      </div>
+
+      <!-- STEP 4: Horario -->
+      <div id="bbk-step4" style="opacity:.4;pointer-events:none;transition:opacity .3s;">
+        <div class="bbk-step">
+          <div class="bbk-step-num" id="bbk-sn4">4</div>
+          Horario disponible
+        </div>
+        <div class="bbk-slot-grid" id="bbk-slot-grid"></div>
+      </div>
+
+      <!-- Canal -->
+      <div id="bbk-step5" style="opacity:.4;pointer-events:none;transition:opacity .3s;">
+        <div class="bbk-step">
+          <div class="bbk-step-num" id="bbk-sn5">5</div>
+          Canal de agendado
+        </div>
+        <div class="bbk-channels">
+          <div class="bbk-ch sel" id="bbk-ch-presencial" onclick="bbkSetChannel('presencial',this)">
+            <div class="bbk-ch-ico">🏪</div>
+            <div class="bbk-ch-lbl">Presencial</div>
+          </div>
+          <div class="bbk-ch" id="bbk-ch-telefono" onclick="bbkSetChannel('telefono',this)">
+            <div class="bbk-ch-ico">📞</div>
+            <div class="bbk-ch-lbl">Teléfono</div>
+          </div>
+          <div class="bbk-ch" id="bbk-ch-instagram" onclick="bbkSetChannel('instagram',this)">
+            <div class="bbk-ch-ico">📸</div>
+            <div class="bbk-ch-lbl">Instagram</div>
+          </div>
+          <div class="bbk-ch" id="bbk-ch-otro" onclick="bbkSetChannel('otro',this)">
+            <div class="bbk-ch-ico">💬</div>
+            <div class="bbk-ch-lbl">Otro</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen + Confirmar -->
+      <div id="bbk-summary-wrap" style="display:none;">
+        <div class="bbk-summary" id="bbk-summary"></div>
+        <button class="bbk-confirm" id="bbk-confirm-btn" onclick="bbkConfirm()" style="margin-top:10px;">
+          ✓ Confirmar cita
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
